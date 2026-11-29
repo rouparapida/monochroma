@@ -24,14 +24,6 @@ Item {
             font.bold: true
         }
 
-        // separator
-        Rectangle {
-            width: 1
-            height: 11
-            anchors.verticalCenter: parent.verticalCenter
-            color: Theme.colors.color6
-        }
-
         // current date
         Text {
             anchors.verticalCenter: parent.verticalCenter

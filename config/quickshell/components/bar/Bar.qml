@@ -9,7 +9,7 @@ PanelWindow {
     id: config
 
     property int barHeight: 30
-    property int horizontalPadding: 11
+    property int horizontalPadding: 12
     property int moduleSpacing: 10
 
     anchors {
@@ -19,7 +19,7 @@ PanelWindow {
     }
 
     margins {
-        top: 4
+        top: 0
         left: 100
         right: 100
     }
@@ -33,9 +33,9 @@ PanelWindow {
 
         anchors.fill: parent
         color: Theme.colors.color0
-        radius: 10
-        border.width: 1
-        border.color: Theme.colors.color13
+        radius: 0
+        bottomLeftRadius: height / 2
+        bottomRightRadius: height / 2
 
         // left modules
         RowLayout {

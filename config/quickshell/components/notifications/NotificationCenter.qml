@@ -11,7 +11,7 @@ PanelWindow {
     signal closeRequested()
 
     anchors {bottom: true; right: true}
-    margins {bottom: 10; right: 10}
+    margins {bottom: 0; right: 0}
     implicitWidth: 400
     implicitHeight: Math.min(centerColumn.implicitHeight + 24, 520)
     color: "transparent"
@@ -19,10 +19,9 @@ PanelWindow {
     // center background
     Rectangle {
         anchors.fill: parent
-        radius: 10
+        radius: 0
+        topLeftRadius: 10
         color: Theme.colors.color0
-        border.width: 1
-        border.color: Theme.colors.color13
 
         ColumnLayout {
             id: centerColumn
