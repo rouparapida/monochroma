@@ -10,9 +10,10 @@ Rectangle {
 
     Layout.fillWidth: true
     Layout.preferredHeight: 80
-
-    radius: 8
+    radius: 10
     color: Theme.colors.color0
+    border.width: 1
+    border.color: Theme.colors.color13
 
     // notification timeout
     Timer {

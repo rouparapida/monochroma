@@ -88,8 +88,10 @@ PanelWindow {
                     anchors.centerIn: parent
                     width: Math.min(parent.width * 0.46, 620)
                     height: content.implicitHeight + 40
-                    radius: 12
+                    radius: 10
                     color: Theme.colors.color0
+                    border.width: 1
+                    border.color: Theme.colors.color13
 
                     // prevent clicks inside the panel from closing it
                     MouseArea {
