@@ -51,7 +51,7 @@ PanelWindow {
             height: 520
 
             radius: 0
-            topLeftRadius: 10
+            topLeftRadius: 12
             color: Theme.colors.color0
 
             // prevent clicks inside the panel from closing it
