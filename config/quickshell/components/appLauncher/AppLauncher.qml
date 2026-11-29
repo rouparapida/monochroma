@@ -3,8 +3,8 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
-import qs.colors
 import qs.components.appLauncher.modules
+import "../../colors/currentTheme.js" as Theme
 import "logic/AppSearch.js" as AppSearch
 
 PanelWindow {
@@ -17,19 +17,6 @@ PanelWindow {
     property int launcherWidth: 600
     property int cardRadius: 12
     property var extraEntries: []
-    property var currentTheme: CurrentColorscheme
-
-    // module colors
-    property color surfaceColor: currentTheme.color0
-    property color textColor: currentTheme.color1
-    property color secondaryTextColor: currentTheme.color8
-    property color borderColor: currentTheme.color13
-    property color selectionColor: currentTheme.color2
-    property color overlayColor: currentTheme.color14
-
-    // module fonts
-    property string textFont: "Inter"
-    property string iconFont: "JetbrainsMono Nerd Font Propo"
 
     // launcher state
     property var results: []
@@ -147,19 +134,23 @@ PanelWindow {
             moveSelection(1)
             event.accepted = true
             break
+
         case Qt.Key_Up:
             moveSelection(-1)
             event.accepted = true
             break
+
         case Qt.Key_Return:
         case Qt.Key_Enter:
             launchSelected()
             event.accepted = true
             break
+
         case Qt.Key_Escape:
             close()
             event.accepted = true
             break
+
         default:
             break
         }
@@ -186,9 +177,9 @@ PanelWindow {
     // background overlay
     Rectangle {
         id: backdrop
+
         anchors.fill: parent
-        color: root.overlayColor
-        opacity: 0
+        color: Theme.colors.color14
 
         // close launcher when clicking outside
         MouseArea {
@@ -200,6 +191,7 @@ PanelWindow {
     // centered launcher container
     Item {
         id: centeredContainer
+
         anchors.centerIn: parent
         width: Math.min(root.launcherWidth, parent.width - 48)
         height: launcherCard.height
@@ -211,7 +203,7 @@ PanelWindow {
             width: parent.width
             height: contentColumn.implicitHeight + 28
             radius: root.cardRadius
-            color: root.surfaceColor
+            color: Theme.colors.color0
 
             opacity: 0
             scale: 0.985
@@ -249,12 +241,8 @@ PanelWindow {
                     width: parent.width
                     height: 26
 
-                    foregroundColor: root.textColor
-                    placeholderColor: root.secondaryTextColor
-                    fontFamily: root.textFont
-                    iconFontFamily: root.iconFont
-
                     onTextChanged: root.refreshResults()
+
                     onKeyPressed: function(event) {
                         root.handleKey(event)
                     }
@@ -272,7 +260,7 @@ PanelWindow {
                     Rectangle {
                         width: parent.width
                         height: 1
-                        color: root.borderColor
+                        color: Theme.colors.color13
                     }
 
                     // results list
@@ -299,10 +287,10 @@ PanelWindow {
                             entry: modelData.entry
                             selected: index === root.selectedIndex
 
-                            foregroundColor: root.textColor
-                            selectionColor: root.selectionColor
-                            fontFamily: root.textFont
-                            iconFontFamily: root.iconFont
+                            foregroundColor: Theme.colors.color1
+                            selectionColor: Theme.colors.color2
+                            fontFamily: Theme.fonts.font
+                            iconFontFamily: Theme.fonts.nerdFont
 
                             // update selection on hover
                             onHovered: root.selectedIndex = index
@@ -329,8 +317,8 @@ PanelWindow {
                             Text {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 text: "No applications found"
-                                color: root.textColor
-                                font.family: root.textFont
+                                color: Theme.colors.color1
+                                font.family: Theme.fonts.font
                                 font.pixelSize: 12
                                 font.weight: Font.Medium
                             }
@@ -338,8 +326,8 @@ PanelWindow {
                             Text {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 text: "Try another search term"
-                                color: root.secondaryTextColor
-                                font.family: root.textFont
+                                color: Theme.colors.color8
+                                font.family: Theme.fonts.font
                                 font.pixelSize: 10
                             }
                         }
@@ -358,7 +346,7 @@ PanelWindow {
             radius: root.cardRadius
 
             border.width: 1
-            border.color: root.borderColor
+            border.color: Theme.colors.color13
 
             opacity: launcherCard.opacity
             scale: launcherCard.scale

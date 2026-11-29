@@ -4,12 +4,10 @@ import Quickshell.Widgets
 import Quickshell.Wayland
 import QtQuick
 import QtQuick.Layouts
-import qs.colors
+import "../../colors/currentTheme.js" as Theme
 
 Scope {
     id: root
-
-    property var currentTheme: CurrentColorscheme
 
     property real currentBrightness: 0
     property bool initialized: false
@@ -20,27 +18,22 @@ Scope {
         id: brightnessProcess
 
         command: ["brightnessctl", "-m"]
-
         stdout: StdioCollector {
             onStreamFinished: {
                 const output = text.trim().split(",")
-
                 if (output.length < 5)
                     return
 
                 const percentage = parseInt(output[3], 10)
-
                 if (isNaN(percentage))
                     return
 
                 const newBrightness = percentage / 100
-
                 if (!root.initialized) {
                     root.currentBrightness = newBrightness
                     root.initialized = true
                     return
                 }
-
                 if (root.currentBrightness !== newBrightness) {
                     root.currentBrightness = newBrightness
                     root.shouldShowOsd = true
@@ -55,7 +48,6 @@ Scope {
         interval: 250
         running: true
         repeat: true
-
         onTriggered: {
             if (!brightnessProcess.running)
                 brightnessProcess.running = true
@@ -65,9 +57,7 @@ Scope {
     // hide the OSD after one second
     Timer {
         id: hideTimer
-
         interval: 2000
-
         onTriggered: root.shouldShowOsd = false
     }
 
@@ -80,22 +70,18 @@ Scope {
             anchors.right: true
             margins.bottom: 0
             margins.right: 450
-
             exclusiveZone: 0
-
             implicitWidth: 300
             implicitHeight: 40
-
             color: "transparent"
             mask: Region {}
 
             Rectangle {
                 anchors.fill: parent
-
                 radius: 0
                 topLeftRadius: height / 2
                 topRightRadius: height / 2
-                color: root.currentTheme.color0
+                color: Theme.colors.color0
 
                 RowLayout {
                     anchors {
@@ -111,34 +97,25 @@ Scope {
                         text: {
                             if (root.currentBrightness <= 0.01)
                                 return "󰃞"
-
                             if (root.currentBrightness < 0.35)
                                 return "󰃟"
-
                             if (root.currentBrightness < 0.75)
                                 return "󰃠"
-
                             return "󰃠"
                         }
 
-                        font {
-                            family: "JetBrainsMono Nerd Font Propo"
-                            pixelSize: 22
-                        }
-
-                        color: root.currentTheme.color1
-
+                        font.family: Theme.fonts.nerdFont
+                        font.pixelSize: 22
+                        color: Theme.colors.color1
                         verticalAlignment: Text.AlignVCenter
                     }
 
                     // brightness level indicator
                     Rectangle {
                         Layout.fillWidth: true
-
                         implicitHeight: 6
                         radius: 20
-
-                        color: root.currentTheme.color7
+                        color: Theme.colors.color7
 
                         Rectangle {
                             anchors {
@@ -148,9 +125,8 @@ Scope {
                             }
 
                             implicitWidth: parent.width * root.currentBrightness
-
                             radius: parent.radius
-                            color: root.currentTheme.color1
+                            color: Theme.colors.color1
                         }
                     }
                 }

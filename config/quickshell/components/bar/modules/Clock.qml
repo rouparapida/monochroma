@@ -1,11 +1,9 @@
 import Quickshell
 import QtQuick
-import qs.colors
+import "../../../colors/currentTheme.js" as Theme
 
 Item {
     id: root
-
-    property var currentTheme: CurrentColorscheme
 
     implicitWidth: clockRow.implicitWidth
     implicitHeight: clockRow.implicitHeight
@@ -19,38 +17,29 @@ Item {
         // current time
         Text {
             anchors.verticalCenter: parent.verticalCenter
-
             text: Qt.formatDateTime(clock.date, "hh:mm")
-
-            color: root.currentTheme.color1
-
-            font.family: root.currentTheme.font
+            color: Theme.colors.color1
+            font.family: Theme.fonts.font
             font.pixelSize: 11
-            font.weight: Font.Bold
+            font.bold: true
         }
 
         // separator
         Rectangle {
             width: 1
             height: 11
-
             anchors.verticalCenter: parent.verticalCenter
-
-            color: root.currentTheme.color6
+            color: Theme.colors.color6
         }
 
         // current date
         Text {
             anchors.verticalCenter: parent.verticalCenter
-
             text: Qt.formatDateTime(clock.date, "dddd, dd MMM")
-
-            color: root.currentTheme.color1
-
-            font.family: root.currentTheme.font
+            color: Theme.colors.color1
+            font.family: Theme.fonts.font
             font.pixelSize: 11
             font.weight: Font.Medium
-
             font.capitalization: Font.Capitalize
             font.letterSpacing: 0.4
         }

@@ -1,11 +1,9 @@
 import QtQuick
 import Quickshell.Services.UPower
-import qs.colors
+import "../../../colors/currentTheme.js" as Theme
 
 Row {
     id: root
-
-    property var currentTheme: CurrentColorscheme
 
     // main battery device and charging state
     readonly property var battery: UPower.displayDevice
@@ -34,10 +32,8 @@ Row {
         text: {
             if (root.pluggedIn)
                 return ""
-
             if (root.batteryPercentage < 0)
                 return ""
-
             if (root.batteryPercentage >= 90)
                 return ""
             if (root.batteryPercentage >= 70)
@@ -50,24 +46,19 @@ Row {
             return ""
         }
 
-        font.family: root.currentTheme.nerdFont
+        font.family: Theme.fonts.nerdFont
         font.pixelSize: root.pluggedIn ? 12 : 12
 
-        color: root.currentTheme.color1
+        color: Theme.colors.color1
     }
 
     // percentage label
     Text {
         anchors.verticalCenter: parent.verticalCenter
-
-        text: root.batteryPercentage >= 0
-              ? root.batteryPercentage + "%"
-              : "--%"
-
-        font.family: root.currentTheme.font
+        text: root.batteryPercentage >= 0 ? root.batteryPercentage + "%" : "--%"
+        font.family: Theme.fonts.font
         font.pixelSize: 11
         font.weight: Font.Medium
-
-        color: root.currentTheme.color1
+        color: Theme.colors.color1
     }
 }

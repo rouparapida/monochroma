@@ -1,11 +1,9 @@
 import QtQuick
 import Quickshell
-import qs.colors
+import "../../../colors/currentTheme.js" as Theme
 
 Item {
     id: root
-
-    property var currentTheme: CurrentColorscheme
 
     implicitWidth: powerIcon.implicitWidth
     implicitHeight: powerIcon.implicitHeight
@@ -13,22 +11,16 @@ Item {
     // icon
     Text {
         id: powerIcon
-
         anchors.centerIn: parent
-
         text: ""
-
-        font.family: root.currentTheme.nerdFont
+        font.family: Theme.fonts.nerdFont
         font.pixelSize: 12
-
-        color: root.currentTheme.color1
+        color: Theme.colors.color1
     }
 
     MouseArea {
         anchors.fill: parent
-
         cursorShape: Qt.PointingHandCursor
-
         onClicked: {
             Quickshell.execDetached([
                 "qs", 

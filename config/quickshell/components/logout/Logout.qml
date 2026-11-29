@@ -3,101 +3,93 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
-import qs.colors
+import "../../colors/currentTheme.js" as Theme
 
-Variants {
+PanelWindow {
     id: root
 
     property bool active: false
-    property var currentTheme: CurrentColorscheme
-
-    // module colors
-    property color backgroundColor: currentTheme.color14
-    property color panelColor: root.currentTheme.color0
-    property color buttonColor: "transparent"
-    property color buttonHoverColor: root.currentTheme.color2
-    property color buttonBorderColor: root.currentTheme.color13
-    property color buttonHoverBorderColor: root.currentTheme.color6
-
-    // module fonts
-    property string iconFont: currentTheme.nerdFont
-    property string textFont: currentTheme.font
-
     default property list<LogoutButton> buttons
 
-    model: Quickshell.screens
+    // panel configuration
+    anchors {
+        top: true
+        left: true
+        bottom: true
+        right: true
+    }
 
-    // create one panel on each screen
-    PanelWindow {
-        id: w
+    visible: active
+    color: "transparent"
 
-        property var modelData
-        screen: modelData
+    exclusionMode: ExclusionMode.Ignore
+    WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
-        visible: root.active
+    // public functions
+    function open(): void {
+        active = true
+    }
 
-        exclusionMode: ExclusionMode.Ignore
-        WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+    function close(): void {
+        active = false
+    }
 
-        color: "transparent"
+    function toggle(): void {
+        active = !active
+    }
 
-        // keyboard shortcuts
-        contentItem {
-            focus: true
+    // logout ipc
+    IpcHandler {
+        target: "logout"
 
-            Keys.onPressed: event => {
-                if (event.key == Qt.Key_Escape) {
-                    root.active = false
-                    event.accepted = true
-                }
-                else {
-                    for (let i = 0; i < buttons.length; i++) {
-                        let button = buttons[i];
+        function open(): void { root.open() }
+        function close(): void { root.close() }
+        function toggle(): void { root.toggle() }
+    }
 
-                        if (event.key == button.keybind) {
-                            root.active = false
-                            button.exec()
-                            event.accepted = true
-                            break
-                        }
+    // keyboard shortcuts
+    Item {
+        anchors.fill: parent
+        focus: root.active
+
+        Keys.onPressed: event => {
+            if (event.key === Qt.Key_Escape) {
+                root.close()
+                event.accepted = true
+            } else {
+                for (let i = 0; i < root.buttons.length; i++) {
+                    let button = root.buttons[i]
+
+                    if (event.key === button.keybind) {
+                        root.close()
+                        button.exec()
+                        event.accepted = true
+                        break
                     }
                 }
             }
         }
 
-        // panel anchors
-        anchors {
-            top: true
-            left: true
-            bottom: true
-            right: true
-        }
-
         // logout background
         Rectangle {
-            color: root.backgroundColor
+            color: Theme.colors.color14
             anchors.fill: parent
 
             // close menu when clicking outside
             MouseArea {
                 anchors.fill: parent
-                onClicked: root.active = false
+                onClicked: root.close()
 
                 // session panel
                 Rectangle {
                     id: sessionPanel
 
                     anchors.centerIn: parent
-
                     width: Math.min(parent.width * 0.46, 620)
                     height: content.implicitHeight + 40
-
                     radius: 12
-                    color: root.panelColor
-
-                    border.width: 1
-                    border.color: root.buttonBorderColor
+                    color: Theme.colors.color0
 
                     // prevent clicks inside the panel from closing it
                     MouseArea {
@@ -111,7 +103,6 @@ Variants {
 
                         anchors.fill: parent
                         anchors.margins: 20
-
                         spacing: 15
 
                         // session header
@@ -120,23 +111,19 @@ Variants {
 
                             Text {
                                 text: "POWER MENU"
-
-                                font.family: root.textFont
+                                font.family: Theme.fonts.font
                                 font.pixelSize: 10
                                 font.weight: Font.DemiBold
                                 font.letterSpacing: 2
-
-                                color: root.currentTheme.color8
+                                color: Theme.colors.color8
                             }
 
                             Text {
                                 text: "Choose an action"
-
-                                font.family: root.textFont
+                                font.family: Theme.fonts.font
                                 font.pixelSize: 22
                                 font.weight: Font.Medium
-
-                                color: root.currentTheme.color1
+                                color: Theme.colors.color1
                             }
                         }
 
@@ -144,8 +131,7 @@ Variants {
                         Rectangle {
                             Layout.fillWidth: true
                             height: 0.5
-
-                            color: root.buttonBorderColor
+                            color: Theme.colors.color13
                         }
 
                         // logout buttons layout
@@ -158,7 +144,7 @@ Variants {
 
                             // logout buttons
                             Repeater {
-                                model: buttons
+                                model: root.buttons
 
                                 delegate: Rectangle {
                                     id: button
@@ -169,16 +155,15 @@ Variants {
                                     Layout.preferredHeight: 76
 
                                     radius: 6
-                                    color: root.buttonColor
-                                    border.color: root.buttonBorderColor
+                                    color: "transparent"
+                                    border.color: Theme.colors.color13
                                     border.width: 1
 
                                     // button hover background
                                     Rectangle {
                                         anchors.fill: parent
-
                                         radius: parent.radius
-                                        color: root.buttonHoverColor
+                                        color: Theme.colors.color2
                                         opacity: ma.containsMouse ? 1 : 0
 
                                         Behavior on opacity {
@@ -192,12 +177,10 @@ Variants {
                                     // button hover border
                                     Rectangle {
                                         anchors.fill: parent
-
                                         radius: parent.radius
                                         color: "transparent"
-                                        border.color: root.buttonHoverBorderColor
+                                        border.color: Theme.colors.color6
                                         border.width: 1
-
                                         opacity: ma.containsMouse ? 1 : 0
 
                                         Behavior on opacity {
@@ -214,11 +197,10 @@ Variants {
 
                                         anchors.fill: parent
                                         hoverEnabled: true
-
                                         cursorShape: Qt.PointingHandCursor
 
                                         onClicked: {
-                                            root.active = false
+                                            root.close()
                                             modelData.exec()
                                         }
                                     }
@@ -226,31 +208,24 @@ Variants {
                                     // button icon and label
                                     RowLayout {
                                         anchors.fill: parent
-
                                         anchors.leftMargin: 18
                                         anchors.rightMargin: 12
-
                                         spacing: 14
 
                                         Text {
                                             text: modelData.icon
-
-                                            font.family: root.iconFont
+                                            font.family: Theme.fonts.nerdFont
                                             font.pixelSize: 25
-
-                                            color: root.currentTheme.color1
+                                            color: Theme.colors.color1
                                         }
 
                                         Text {
                                             Layout.fillWidth: true
-
                                             text: modelData.text
-
-                                            font.family: root.textFont
+                                            font.family: Theme.fonts.font
                                             font.pixelSize: 14
                                             font.weight: Font.Medium
-
-                                            color: root.currentTheme.color1
+                                            color: Theme.colors.color1
                                         }
                                     }
                                 }

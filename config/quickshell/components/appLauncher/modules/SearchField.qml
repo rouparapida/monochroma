@@ -1,18 +1,12 @@
 
 import QtQuick
-import qs.colors
+import "../../../colors/currentTheme.js" as Theme
 
 Item {
     id: root
 
-    property var currentTheme: CurrentColorscheme
-
     // public properties
     property alias text: input.text
-    property color foregroundColor: currentTheme.color1
-    property color placeholderColor: currentTheme.color13
-    property string fontFamily: currentTheme.font
-    property string iconFontFamily: currentTheme.nerdFont
 
     signal keyPressed(var event)
 
@@ -33,8 +27,8 @@ Item {
         }
 
         text: ""
-        color: root.foregroundColor
-        font.family: root.iconFontFamily
+        color: Theme.colors.color1
+        font.family: Theme.fonts.nerdFont
         font.pixelSize: 17
     }
 
@@ -59,8 +53,8 @@ Item {
 
             visible: input.text.length === 0
             text: "Search applications..."
-            color: root.placeholderColor
-            font.family: root.fontFamily
+            color: Theme.colors.color8
+            font.family: Theme.fonts.font
             font.pixelSize: 14
         }
 
@@ -71,17 +65,17 @@ Item {
             anchors.fill: parent
 
             verticalAlignment: TextInput.AlignVCenter
-            color: root.foregroundColor
-            selectionColor: "#5f5f5f"
-            selectedTextColor: "#ffffff"
+            color: Theme.colors.color1
+            selectionColor: Theme.colors.color6
+            selectedTextColor: Theme.colors.color1
 
             // custom cursor
             cursorDelegate: Rectangle {
                 width: 1
-                color: root.foregroundColor
+                color: Theme.colors.color1
             }
 
-            font.family: root.fontFamily
+            font.family: Theme.fonts.font
             font.pixelSize: 14
 
             clip: true

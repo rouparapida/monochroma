@@ -4,12 +4,11 @@ import Quickshell.Widgets
 import Quickshell.Wayland
 import QtQuick
 import QtQuick.Layouts
-import qs.colors
+import "../../colors/currentTheme.js" as Theme
 
 Scope {
     id: root
 
-    property var currentTheme: CurrentColorscheme
     property bool shouldShowOsd: false
     property bool volumeInitialized: false
 
@@ -36,9 +35,7 @@ Scope {
     // Hide the OSD after two seconds
     Timer {
         id: hideTimer
-
         interval: 2000
-
         onTriggered: root.shouldShowOsd = false
     }
 
@@ -49,26 +46,20 @@ Scope {
         PanelWindow {
             anchors.bottom: true
             anchors.left: true
-
             margins.bottom: 0
             margins.left: 450
-
             exclusiveZone: 0
-
             implicitWidth: 300
             implicitHeight: 40
-
             color: "transparent"
             mask: Region {}
 
             Rectangle {
                 anchors.fill: parent
-
                 radius: 0
                 topLeftRadius: height / 2
                 topRightRadius: height / 2
-
-                color: root.currentTheme.color0
+                color: Theme.colors.color0
 
                 RowLayout {
                     anchors {
@@ -96,13 +87,9 @@ Scope {
                             return ""
                         }
 
-                        font {
-                            family: "JetBrainsMono Nerd Font Propo"
-                            pixelSize: 20
-                        }
-
-                        color: root.currentTheme.color1
-
+                        font.family: Theme.fonts.nerdFont
+                        font.pixelSize: 22
+                        color: Theme.colors.color1
                         verticalAlignment: Text.AlignVCenter
                     }
 
@@ -110,12 +97,9 @@ Scope {
                     Rectangle {
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
-
                         implicitHeight: 6
                         radius: 20
-
-                        color: root.currentTheme.color6
-
+                        color: Theme.colors.color6
                         clip: true
 
                         // Current volume level
@@ -135,7 +119,7 @@ Scope {
                             )
 
                             radius: parent.radius
-                            color: root.currentTheme.color1
+                            color: Theme.colors.color1
                         }
                     }
                 }

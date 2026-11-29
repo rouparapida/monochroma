@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
-import qs.colors
+import "../../../colors/currentTheme.js" as Theme
 
 // workspaces module configuration
 Row {
@@ -68,12 +68,12 @@ Row {
             // active workspaces are white, the ones that have windows in are grey, and the inactive ones are darker grey
             color: {
                 if (isFocused)
-                    return CurrentColorscheme.color1
+                    return Theme.colors.color1
 
                 if (isOccupied)
-                    return CurrentColorscheme.color8
+                    return Theme.colors.color8
 
-                return CurrentColorscheme.color4
+                return Theme.colors.color4
             }
 
             Behavior on width {

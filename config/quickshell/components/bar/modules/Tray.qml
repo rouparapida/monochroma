@@ -1,6 +1,7 @@
 import Quickshell.Services.SystemTray
 import Quickshell.Widgets
 import QtQuick
+import "../../../colors/currentTheme.js" as Theme
 
 Item {
     id: root
@@ -35,7 +36,6 @@ Item {
                 // handles system tray icon interactions
                 MouseArea {
                     anchors.fill: parent
-
                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                     cursorShape: Qt.PointingHandCursor
 
@@ -72,14 +72,11 @@ Item {
         // empty state
         Text {
             visible: !root.hasTrayItems
-
             text: "No trays found"
-
-            color: "#808080"
+            color: Theme.colors.color7
             font.pixelSize: 10
             font.weight: Font.Medium
-            font.family: "Inter"
-
+            font.family: Theme.fonts.font
             anchors.verticalCenter: parent.verticalCenter
         }
     }

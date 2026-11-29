@@ -2,14 +2,11 @@ import Quickshell
 import QtQuick
 import QtQuick.Shapes
 import QtQuick.Layouts
-import qs.colors
 import qs.components.bar.modules
+import "../../colors/currentTheme.js" as Theme
 
 PanelWindow {
     id: config
-
-    // configuration
-    property var currentTheme: CurrentColorscheme
 
     property int barHeight: 30
     property int horizontalPadding: 12
@@ -30,90 +27,13 @@ PanelWindow {
     implicitHeight: barHeight
     color: "transparent"
 
-    // left corner wing
-    Shape {
-        x: -config.margins.left
-        y: 0
-    
-        width: config.margins.left
-        height: config.barHeight
-    
-        ShapePath {
-            fillColor: config.currentTheme.color0
-            strokeWidth: 0
-    
-            startX: 0
-            startY: 0
-    
-            PathLine {
-                x: 100
-                y: 0
-            }
-    
-            PathLine {
-                x: 100
-                y: config.barHeight
-            }
-    
-            PathCubic {
-                x: 70
-                y: 0
-                control1X: 100
-                control1Y: 10
-                control2X: 90
-                control2Y: 0
-            }
-    
-            PathLine {
-                x: 0
-                y: 0
-            }
-        }
-    }
-    
-    // right corner wing
-    Shape {
-        x: config.width
-        y: 0
-    
-        width: config.margins.right
-        height: config.barHeight
-    
-        ShapePath {
-            fillColor: config.currentTheme.color0
-            strokeWidth: 0
-    
-            startX: 0
-            startY: 0
-    
-            PathLine {
-                x: config.margins.right
-                y: 0
-            }
-    
-            PathLine {
-                x: config.margins.right
-                y: 0
-            }
-    
-            PathCubic {
-                x: 0
-                y: config.barHeight
-                control1X: 10
-                control1Y: 0
-                control2X: 0
-                control2Y: 10
-            }
-        }
-    }
-
     // bar body
     Rectangle {
         id: barBody
 
         anchors.fill: parent
 
-        color: config.currentTheme.color0
+        color: Theme.colors.color0
         radius: 0
         bottomLeftRadius: height / 2
         bottomRightRadius: height / 2
@@ -135,7 +55,7 @@ PanelWindow {
             Rectangle {
                 width: 1
                 height: 14
-                color: config.currentTheme.color6
+                color: Theme.colors.color6
             }
 
             Workspaces {}
@@ -143,7 +63,7 @@ PanelWindow {
             Rectangle {
                 width: 1
                 height: 14
-                color: config.currentTheme.color6
+                color: Theme.colors.color6
             }
 
             Tray {
@@ -185,7 +105,7 @@ PanelWindow {
             Rectangle {
                 width: 1
                 height: 14
-                color: config.currentTheme.color6
+                color: Theme.colors.color6
             }
 
             Power {}

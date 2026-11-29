@@ -8,13 +8,13 @@ import qs.components.bar
 import qs.components.osds
 import qs.components.logout
 import qs.components.appLauncher
+import qs.components.notifications
 
 ShellRoot {
     Bar {}
-
     VolumeOSD {}
-
     BrightnessOSD {}
+    Notifications {}
 
     Logout {
         id: logout
@@ -45,22 +45,6 @@ ShellRoot {
             keybind: Qt.Key_E
             text: "Logout"
             icon: "󰍃"
-        }
-    }
-
-    IpcHandler {
-        target: "logout"
-
-        function open(): void {
-            logout.active = true
-        }
-
-        function close(): void {
-            logout.active = false
-        }
-
-        function toggle(): void {
-            logout.active = !logout.active
         }
     }
 

@@ -1,12 +1,10 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.colors
+import "../../../colors/currentTheme.js" as Theme
 
 Item {
     id: root
-
-    property var currentTheme: CurrentColorscheme
 
     // audio output configuration
     property string defaultSinkName: ""
@@ -114,10 +112,10 @@ Item {
 
         text: root.usingHeadphones ? "" : ""
 
-        font.family: root.currentTheme.nerdFont
+        font.family: Theme.fonts.nerdFont
         font.pixelSize: 12
 
-        color: root.currentTheme.color1
+        color: Theme.colors.color1
     }
     
     MouseArea {
