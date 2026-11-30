@@ -1,3 +1,4 @@
+
 import Quickshell.Services.Notifications
 import QtQuick
 import QtQuick.Layouts
@@ -9,9 +10,11 @@ Rectangle {
     property var notification
 
     Layout.fillWidth: true
-    Layout.preferredHeight: 80
+    height: 95
+
     radius: 12
     color: Theme.colors.color0
+
     border.width: 1
     border.color: Theme.colors.color13
 
@@ -38,39 +41,87 @@ Rectangle {
             fillMode: Image.PreserveAspectFit
 
             source: root.notification
-                    ? root.notification.image
-                      || root.notification.appIcon
-                      || ""
-                    : ""
+                ? root.notification.image || root.notification.appIcon || ""
+                : ""
 
             visible: source.toString() !== ""
         }
 
-        // notification text
+        // notification information
         ColumnLayout {
             Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.alignment: Qt.AlignVCenter
+            spacing: 5
 
-            spacing: 2
+            // application and time
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 6
 
+                Rectangle {
+                    Layout.preferredWidth: 5
+                    Layout.preferredHeight: 5
+
+                    radius: 3
+                    color: Theme.colors.color10
+
+                    Layout.alignment: Qt.AlignVCenter
+                }
+
+                Text {
+                    Layout.fillWidth: true
+
+                    text: root.notification
+                        ? root.notification.appName || "Unknown application"
+                        : "Unknown application"
+
+                    color: Theme.colors.color9
+
+                    font.family: Theme.fonts.font
+                    font.pixelSize: 12
+                    font.weight: Font.Medium
+
+                    elide: Text.ElideRight
+                }
+            }
+
+            // notification summary
             Text {
                 Layout.fillWidth: true
+
                 text: root.notification
-                      ? root.notification.summary
-                      : ""
-                font.pixelSize: 14
-                font.bold: true
+                    ? root.notification.summary
+                    : ""
+
                 color: Theme.colors.color1
+
+                font.family: Theme.fonts.font
+                font.pixelSize: 13
+                font.weight: Font.DemiBold
+
+                maximumLineCount: 2
+                wrapMode: Text.Wrap
                 elide: Text.ElideRight
             }
 
+            // notification body
             Text {
                 Layout.fillWidth: true
+
                 text: root.notification
-                      ? root.notification.body
-                      : ""
+                    ? root.notification.body
+                    : ""
+
                 visible: text !== ""
-                font.pixelSize: 12
+
                 color: Theme.colors.color12
+
+                font.family: Theme.fonts.font
+                font.pixelSize: 12
+
+                maximumLineCount: 2
+                wrapMode: Text.Wrap
                 elide: Text.ElideRight
             }
         }
@@ -80,6 +131,7 @@ Rectangle {
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
+
         onClicked: {
             if (root.notification)
                 root.notification.dismiss()

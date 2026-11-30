@@ -48,7 +48,6 @@ Row {
 
         font.family: Theme.fonts.nerdFont
         font.pixelSize: root.pluggedIn ? 12 : 12
-
         color: Theme.colors.color1
     }
 

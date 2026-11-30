@@ -109,20 +109,15 @@ Item {
         id: volumeIcon
 
         anchors.centerIn: parent
-
         text: root.usingHeadphones ? "" : ""
-
         font.family: Theme.fonts.nerdFont
         font.pixelSize: 12
-
         color: Theme.colors.color1
     }
     
     MouseArea {
         anchors.fill: parent
-
         cursorShape: Qt.PointingHandCursor
-
         onClicked: {
             Quickshell.execDetached([
                 "pavucontrol",

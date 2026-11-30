@@ -21,7 +21,6 @@ PanelWindow {
 
     visible: active
     color: "transparent"
-
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive

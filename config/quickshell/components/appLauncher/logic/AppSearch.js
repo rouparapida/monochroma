@@ -1,5 +1,4 @@
-.pragma library
-
+//.pragma library
 // convert values into searchable text
 function asText(value) {
     if (value === undefined || value === null)
@@ -10,7 +9,7 @@ function asText(value) {
 
     if (value.join)
         return value.join(" ");
-
+    
     return String(value);
 }
 

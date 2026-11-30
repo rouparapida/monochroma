@@ -94,7 +94,7 @@ PanelWindow {
                             color: Theme.colors.color11
 
                             font.family: Theme.fonts.nerdFont
-                            font.pixelSize: 20
+                            font.pixelSize: 22
                         }
                     }
 
@@ -122,7 +122,7 @@ PanelWindow {
                             color: Theme.colors.color9
 
                             font.family: Theme.fonts.font
-                            font.pixelSize: 11
+                            font.pixelSize: 1
                         }
                     }
                 }
@@ -137,7 +137,7 @@ PanelWindow {
                         color: Theme.colors.color9
 
                         font.family: Theme.fonts.font
-                        font.pixelSize: 10
+                        font.pixelSize: 12
                         font.weight: Font.DemiBold
 
                         font.letterSpacing: 1
@@ -155,7 +155,7 @@ PanelWindow {
 
                         color: Theme.colors.color10
                         font.family: Theme.fonts.font
-                        font.pixelSize: 11
+                        font.pixelSize: 12
                         font.weight: Font.Medium
 
                         MouseArea {
@@ -201,7 +201,7 @@ PanelWindow {
                                 color: Theme.colors.color8
 
                                 font.family: Theme.fonts.nerdFont
-                                font.pixelSize: 28
+                                font.pixelSize: 30
                             }
                         }
 
@@ -213,7 +213,7 @@ PanelWindow {
                             color: Theme.colors.color11
 
                             font.family: Theme.fonts.font
-                            font.pixelSize: 14
+                            font.pixelSize: 16
                             font.weight: Font.Medium
                         }
 
@@ -225,7 +225,7 @@ PanelWindow {
                             color: Theme.colors.color9
 
                             font.family: Theme.fonts.font
-                            font.pixelSize: 11
+                            font.pixelSize: 12
                         }
                     }
 
@@ -321,7 +321,7 @@ PanelWindow {
                                         color: Theme.colors.color9
 
                                         font.family: Theme.fonts.font
-                                        font.pixelSize: 10
+                                        font.pixelSize: 11
                                         font.weight: Font.Medium
 
                                         elide: Text.ElideRight
@@ -333,7 +333,7 @@ PanelWindow {
                                         color: Theme.colors.color8
 
                                         font.family: Theme.fonts.font
-                                        font.pixelSize: 10
+                                        font.pixelSize: 11
                                     }
                                 }
 

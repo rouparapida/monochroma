@@ -2,22 +2,25 @@
 local mainMod = "SUPER"
 local terminal = "kitty"
 local fileManager = "nemo"
-local appmenu = "qs ipc call appLauncher toggle"
+local appMenu = "qs ipc call appLauncher toggle"
+local notificationCenter = "qs ipc call notificationCenter toggle"
+local powerMenu = "qs ipc call logout open"
+local wallpaperPicker = "kitty -- python3 ~/.scripts/wallpaper-selector.py"
 
 -- keybinds
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(appmenu))
+hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(appMenu))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("qs ipc call logout open"))
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc call notificationCenter toggle"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(notificationCenter))
 
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 
-hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("kitty -- python3 ~/.scripts/wallpaper-selector.py"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(wallpaperPicker))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region -o ~/Pictures/Screenshots"))
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m output -o ~/Pictures/Screenshots"))
 

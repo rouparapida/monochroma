@@ -1,4 +1,3 @@
-
 import QtQuick
 import "../../../colors/currentTheme.js" as Theme
 
@@ -25,7 +24,6 @@ Item {
             leftMargin: 8
             verticalCenter: parent.verticalCenter
         }
-
         text: ""
         color: Theme.colors.color1
         font.family: Theme.fonts.nerdFont
@@ -50,7 +48,6 @@ Item {
         // placeholder text
         Text {
             anchors.verticalCenter: parent.verticalCenter
-
             visible: input.text.length === 0
             text: "Search applications..."
             color: Theme.colors.color8
@@ -63,7 +60,6 @@ Item {
             id: input
 
             anchors.fill: parent
-
             verticalAlignment: TextInput.AlignVCenter
             color: Theme.colors.color1
             selectionColor: Theme.colors.color6
@@ -77,7 +73,6 @@ Item {
 
             font.family: Theme.fonts.font
             font.pixelSize: 14
-
             clip: true
             selectByMouse: true
             focus: false

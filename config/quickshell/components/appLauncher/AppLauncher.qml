@@ -1,4 +1,3 @@
-
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
@@ -204,7 +203,6 @@ PanelWindow {
             height: contentColumn.implicitHeight + 28
             radius: root.cardRadius
             color: Theme.colors.color0
-
             opacity: 0
             scale: 0.985
             clip: true
@@ -240,7 +238,6 @@ PanelWindow {
 
                     width: parent.width
                     height: 26
-
                     onTextChanged: root.refreshResults()
 
                     onKeyPressed: function(event) {
@@ -283,10 +280,8 @@ PanelWindow {
 
                             width: resultsView.width
                             height: root.resultRowHeight
-
                             entry: modelData.entry
                             selected: index === root.selectedIndex
-
                             foregroundColor: Theme.colors.color1
                             selectionColor: Theme.colors.color2
                             fontFamily: Theme.fonts.font
@@ -341,16 +336,12 @@ PanelWindow {
             id: launcherBorder
 
             anchors.fill: launcherCard
-
             color: "transparent"
             radius: root.cardRadius
-
             border.width: 1
             border.color: Theme.colors.color13
-
             opacity: launcherCard.opacity
             scale: launcherCard.scale
-
             z: 1
         }
     }

@@ -1,26 +1,26 @@
+
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
+import "../../../colors/currentTheme.js" as Theme
 
 Rectangle {
     id: root
 
-    property var currentTheme: CurrentColorscheme
-
     // public properties
     property var entry
     property bool selected: false
-    property color foregroundColor: currentTheme.color1
-    property color selectionColor: currentTheme.color11
-    property string fontFamily: currentTheme.font
-    property string iconFontFamily: currentTheme.nerdFont
+    property color foregroundColor: Theme.colors.color1
+    property color selectionColor: Theme.colors.color13
+    property string fontFamily: Theme.fonts.font
+    property string iconFontFamily: Theme.fonts.nerdFont
 
     signal hovered()
     signal activated()
 
     // selection styling
     radius: 6
-    color: selected ? selectionColor : "transparent"
+    color: selected ? root.selectionColor : "transparent"
 
     // result content layout
     RowLayout {
@@ -29,6 +29,7 @@ Rectangle {
             leftMargin: 10
             rightMargin: 10
         }
+
         spacing: 11
 
         // application icon
@@ -69,7 +70,7 @@ Rectangle {
         Text {
             text: root.selected ? "↵" : ""
             color: root.foregroundColor
-            font.family: root.iconFontFamily
+            font.family: root.fontFamily
             font.pixelSize: 12
             Layout.alignment: Qt.AlignVCenter
         }
@@ -80,6 +81,7 @@ Rectangle {
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
+
         onEntered: root.hovered()
         onClicked: root.activated()
     }
