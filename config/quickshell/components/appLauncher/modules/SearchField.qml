@@ -6,7 +6,6 @@ Item {
 
     // public properties
     property alias text: input.text
-
     signal keyPressed(var event)
 
     // focus input and move cursor to the end
@@ -18,12 +17,7 @@ Item {
     // search icon
     Text {
         id: searchIcon
-
-        anchors {
-            left: parent.left
-            leftMargin: 8
-            verticalCenter: parent.verticalCenter
-        }
+        anchors {left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter;}
         text: ""
         color: Theme.colors.color1
         font.family: Theme.fonts.nerdFont
@@ -58,7 +52,6 @@ Item {
         // text input
         TextInput {
             id: input
-
             anchors.fill: parent
             verticalAlignment: TextInput.AlignVCenter
             color: Theme.colors.color1

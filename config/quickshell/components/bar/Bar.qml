@@ -6,56 +6,44 @@ import qs.components.bar.modules
 import "../../colors/currentTheme.js" as Theme
 
 PanelWindow {
-    id: config
+    id: root 
 
-    property int barHeight: 30
-    property int horizontalPadding: 12
-    property int moduleSpacing: 10
+    property int barH: 30
+    property int horizonatalPadd: 12
+    property int moduleSpc: 10
 
-    anchors {
-        top: true
-        left: true
-        right: true
-    }
-
-    margins {
-        top: 0
-        left: 150
-        right: 150
-    }
-
-    implicitHeight: barHeight
+    anchors {top: true; left: true; right: true}
+    margins {top: 0; left: 100; right: 100}
+    implicitHeight: barH
     color: "transparent"
 
     // bar body
     Rectangle {
-        id: barBody
+        id: bar
 
         anchors.fill: parent
-
         color: Theme.colors.color0
-
         radius: 0
         bottomLeftRadius: height / 2
         bottomRightRadius: height / 2
 
         // left modules
         RowLayout {
-            id: leftModules
+            id: leftM
 
             anchors {
                 left: parent.left
                 verticalCenter: parent.verticalCenter
-                leftMargin: config.horizontalPadding
+                leftMargin: root.horizonatalPadd
             }
 
-            spacing: config.moduleSpacing
+            spacing: root.moduleSpc
 
             Search {}
 
             Rectangle {
                 width: 1
-                height: 14
+                height: 8
                 color: Theme.colors.color6
             }
 
@@ -63,64 +51,60 @@ PanelWindow {
 
             Rectangle {
                 width: 1
-                height: 14
+                height: 8
                 color: Theme.colors.color6
             }
 
             Tray {
-                panelWindow: config
+                panelWindow: root
             }
+
         }
 
         // center modules
         RowLayout {
-            id: centerModules
+            id: centerM
 
             anchors.centerIn: parent
-
-            spacing: config.moduleSpacing
+            spacing: root.moduleSpc
 
             Clock {}
         }
 
         // right modules
         RowLayout {
-            id: rightModules
+            id: rightM
 
             anchors {
                 right: parent.right
                 verticalCenter: parent.verticalCenter
-                rightMargin: config.horizontalPadding
+                rightMargin: root.horizonatalPadd
             }
 
-            spacing: config.moduleSpacing
+            spacing: root.moduleSpc
 
             Network {}
-
             Volume {}
-
             Notifications {}
-
             Battery {}
 
             Rectangle {
                 width: 1
-                height: 14
+                height: 8
                 color: Theme.colors.color6
             }
 
             Power {}
+
         }
 
-        // bottom and side border
+        // custom border
         Shape {
             anchors.fill: parent
-
             preferredRendererType: Shape.CurveRenderer
 
             ShapePath {
                 fillColor: "transparent"
-
                 strokeColor: Theme.colors.color13
                 strokeWidth: 1
 
@@ -131,52 +115,51 @@ PanelWindow {
                 // left side
                 PathLine {
                     x: 0.5
-                    y: barBody.height - barBody.bottomLeftRadius
+                    y: bar.height - bar.bottomLeftRadius
                 }
 
                 // bottom-left curve
                 PathCubic {
-                    x: barBody.bottomLeftRadius
-                    y: barBody.height - 0.5
+                    x: bar.bottomLeftRadius
+                    y: bar.height - 0.5
 
                     control1X: 0.5
-                    control1Y: barBody.height
-                            - barBody.bottomLeftRadius
-                            + barBody.bottomLeftRadius * 0.5523
+                    control1Y: bar.height
+                            - bar.bottomLeftRadius
+                            + bar.bottomLeftRadius * 0.5523
+                            
+                    control2X: bar.bottomLeftRadius
+                            - bar.bottomLeftRadius * 0.5523
 
-                    control2X: barBody.bottomLeftRadius
-                            - barBody.bottomLeftRadius * 0.5523
-
-                    control2Y: barBody.height - 0.5
+                    control2Y: bar.height - 0.5
                 }
 
                 // bottom edge
                 PathLine {
-                    x: barBody.width - barBody.bottomRightRadius
-                    y: barBody.height - 0.5
+                    x: bar.width - bar.bottomRightRadius
+                    y: bar.height - 0.5
                 }
 
                 // bottom-right curve
                 PathCubic {
-                    x: barBody.width - 0.5
-                    y: barBody.height - barBody.bottomRightRadius
+                    x: bar.width - 0.5
+                    y: bar.height - bar.bottomRightRadius
 
-                    control1X: barBody.width
-                            - barBody.bottomRightRadius
-                            + barBody.bottomRightRadius * 0.5523
+                    control1X: bar.width
+                            - bar.bottomRightRadius
+                            + bar.bottomRightRadius * 0.5523
 
-                    control1Y: barBody.height - 0.5
+                    control1Y: bar.height - 0.5
+                    control2X: bar.width - 0.5
 
-                    control2X: barBody.width - 0.5
-
-                    control2Y: barBody.height
-                            - barBody.bottomRightRadius
-                            + barBody.bottomRightRadius * 0.5523
+                    control2Y: bar.height
+                            - bar.bottomRightRadius
+                            + bar.bottomRightRadius * 0.5523
                 }
 
                 // right side
                 PathLine {
-                    x: barBody.width - 0.5
+                    x: bar.width - 0.5
                     y: 0.5
                 }
             }

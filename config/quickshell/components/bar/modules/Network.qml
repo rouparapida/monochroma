@@ -33,18 +33,18 @@ Item {
         return ""
     }
 
-    implicitWidth: wifiIconText.implicitWidth
-    implicitHeight: wifiIconText.implicitHeight
+    implicitWidth: icon.implicitWidth
+    implicitHeight: icon.implicitHeight
 
     // icon
     Text {
-        id: wifiIconText
+        id: icon
         anchors.centerIn: parent
         text: root.wifiIcon
+        color: Theme.colors.color1
         font.family: Theme.fonts.nerdFont
         font.pixelSize: 12
         font.bold: true
-        color: Theme.colors.color1
     }
 
     MouseArea {

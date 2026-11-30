@@ -12,13 +12,7 @@ PanelWindow {
     default property list<LogoutButton> buttons
 
     // panel configuration
-    anchors {
-        top: true
-        left: true
-        bottom: true
-        right: true
-    }
-
+    anchors {top: true; left: true; bottom: true; right: true}
     visible: active
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore
@@ -26,22 +20,13 @@ PanelWindow {
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
     // public functions
-    function open(): void {
-        active = true
-    }
-
-    function close(): void {
-        active = false
-    }
-
-    function toggle(): void {
-        active = !active
-    }
+    function open(): void {active = true}
+    function close(): void {active = false}
+    function toggle(): void {active = !active}
 
     // logout ipc
     IpcHandler {
         target: "logout"
-
         function open(): void { root.open() }
         function close(): void { root.close() }
         function toggle(): void { root.toggle() }
@@ -83,7 +68,6 @@ PanelWindow {
                 // session panel
                 Rectangle {
                     id: sessionPanel
-
                     anchors.centerIn: parent
                     width: Math.min(parent.width * 0.46, 620)
                     height: content.implicitHeight + 40
@@ -101,7 +85,6 @@ PanelWindow {
                     // session panel layout
                     ColumnLayout {
                         id: content
-
                         anchors.fill: parent
                         anchors.margins: 20
                         spacing: 15
@@ -109,7 +92,6 @@ PanelWindow {
                         // logout buttons layout
                         GridLayout {
                             Layout.fillWidth: true
-
                             columns: 2
                             columnSpacing: 10
                             rowSpacing: 10
@@ -120,12 +102,10 @@ PanelWindow {
 
                                 delegate: Rectangle {
                                     id: button
-
                                     required property LogoutButton modelData
 
                                     Layout.fillWidth: true
                                     Layout.preferredHeight: 76
-
                                     radius: 6
                                     color: "transparent"
                                     border.color: Theme.colors.color13
@@ -166,11 +146,9 @@ PanelWindow {
                                     // button interaction
                                     MouseArea {
                                         id: ma
-
                                         anchors.fill: parent
                                         hoverEnabled: true
                                         cursorShape: Qt.PointingHandCursor
-
                                         onClicked: {
                                             root.close()
                                             modelData.exec()

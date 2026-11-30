@@ -32,14 +32,12 @@ Item {
             font.family: Theme.fonts.font
             font.pixelSize: 11
             font.weight: Font.Medium
-            font.capitalization: Font.Capitalize
-            font.letterSpacing: 0.4
         }
-    }
 
-    // pick current date
-    SystemClock {
-        id: clock
-        precision: SystemClock.Minutes
+        // pick current date
+        SystemClock {
+            id: clock
+            precision: SystemClock.Minutes
+        }
     }
 }

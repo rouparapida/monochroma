@@ -9,7 +9,6 @@ import "../../colors/currentTheme.js" as Theme
 
 Scope {
     id: root
-
     property real currentBrightness: 0
     property bool initialized: false
     property bool shouldShowOsd: false
@@ -17,7 +16,6 @@ Scope {
     // monitor brightness changes
     Process {
         id: brightnessProcess
-
         command: ["brightnessctl", "-m"]
 
         stdout: StdioCollector {
@@ -54,7 +52,6 @@ Scope {
         interval: 250
         running: true
         repeat: true
-
         onTriggered: {
             if (!brightnessProcess.running)
                 brightnessProcess.running = true
@@ -64,9 +61,7 @@ Scope {
     // hide the OSD after two seconds
     Timer {
         id: hideTimer
-
         interval: 2000
-
         onTriggered: root.shouldShowOsd = false
     }
 
@@ -77,36 +72,24 @@ Scope {
         PanelWindow {
             anchors.bottom: true
             anchors.right: true
-
             margins.bottom: 0
             margins.right: 450
-
             exclusiveZone: 0
-
             implicitWidth: 300
             implicitHeight: 40
-
             color: "transparent"
             mask: Region {}
 
             Rectangle {
                 id: osdBackground
-
                 anchors.fill: parent
-
                 radius: 0
                 topLeftRadius: height / 2
                 topRightRadius: height / 2
-
                 color: Theme.colors.color0
 
                 RowLayout {
-                    anchors {
-                        fill: parent
-                        leftMargin: 10
-                        rightMargin: 15
-                    }
-
+                    anchors {fill: parent; leftMargin: 10; rightMargin: 15;}
                     spacing: 10
 
                     // brightness icon
@@ -126,32 +109,21 @@ Scope {
 
                         font.family: Theme.fonts.nerdFont
                         font.pixelSize: 22
-
                         color: Theme.colors.color1
-
                         verticalAlignment: Text.AlignVCenter
                     }
 
                     // brightness level indicator
                     Rectangle {
                         Layout.fillWidth: true
-
                         implicitHeight: 6
                         radius: 20
-
                         color: Theme.colors.color7
 
                         Rectangle {
-                            anchors {
-                                left: parent.left
-                                top: parent.top
-                                bottom: parent.bottom
-                            }
-
+                            anchors {left: parent.left; top: parent.top; bottom: parent.bottom;}
                             implicitWidth: parent.width * root.currentBrightness
-
                             radius: parent.radius
-
                             color: Theme.colors.color1
                         }
                     }
@@ -160,12 +132,10 @@ Scope {
                 // top and side border
                 Shape {
                     anchors.fill: parent
-
                     preferredRendererType: Shape.CurveRenderer
 
                     ShapePath {
                         fillColor: "transparent"
-
                         strokeColor: Theme.colors.color13
                         strokeWidth: 1
 

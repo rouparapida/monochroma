@@ -18,7 +18,6 @@ Item {
     // main system tray layout
     Row {
         id: contentRow
-
         spacing: 6
 
         // creates an icon for each available system tray item
@@ -38,7 +37,6 @@ Item {
                     anchors.fill: parent
                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                     cursorShape: Qt.PointingHandCursor
-
                     onClicked: mouse => {
                         // left click activates the selected tray item
                         if (mouse.button === Qt.LeftButton) {
@@ -72,12 +70,12 @@ Item {
         // empty state
         Text {
             visible: !root.hasTrayItems
+            anchors.verticalCenter: parent.verticalCenter
             text: "No trays found"
             color: Theme.colors.color7
             font.pixelSize: 10
             font.weight: Font.Medium
             font.family: Theme.fonts.font
-            anchors.verticalCenter: parent.verticalCenter
         }
     }
 }

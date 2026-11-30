@@ -6,18 +6,16 @@ import QtQuick
 
 Scope {
     id: root
-
     property bool centerOpen: false
 
     // notification history
     ListModel {
-        id: history
+        id: h
     }
 
     // notification server
     NotificationServer {
         id: server
-
         actionsSupported: true
         bodySupported: true
         imageSupported: true
@@ -25,70 +23,46 @@ Scope {
         onNotification: n => {
             n.tracked = true
 
-            history.insert(0, {
+            h.insert(0, {
                 summary: n.summary,
                 body: n.body,
                 appName: n.appName,
                 time: Qt.formatDateTime(new Date(), "HH:mm")
             })
 
-            if (history.count > 50)
-                history.remove(50, history.count - 50)
+            if (h.count > 50)
+                h.remove(50, h.count - 50)
         }
     }
 
     IpcHandler {
         target: "notificationCenter"
-
-        function toggle(): void {
-            root.centerOpen = !root.centerOpen
-        }
-
-        function open(): void {
-            root.centerOpen = true
-        }
-
-        function close(): void {
-            root.centerOpen = false
-        }
+        function toggle(): void {root.centerOpen = !root.centerOpen}
+        function open(): void {root.centerOpen = true}
+        function close(): void {root.centerOpen = false}
     }
 
-    // notification popups handler
+    // notification popup handler
     PanelWindow {
         id: popupWindow
-
         visible: !root.centerOpen
-    
-        anchors {
-            bottom: true
-            right: true
-        }
-    
-        margins {
-            bottom: 10
-            right: 10
-        }
-    
+        anchors {bottom: true; right: true}
+        margins {bottom: 10; right: 10}
         implicitWidth: 380
         implicitHeight: popupColumn.implicitHeight
-    
         color: "transparent"
 
         Column {
             id: popupColumn
-
             width: parent.width
             spacing: 8
 
             Repeater {
                 model: server.trackedNotifications
-
                 delegate: NotificationCard {
                     required property var modelData
-
                     width: popupColumn.width
                     implicitHeight: 80
-
                     notification: modelData
                 }
             }
@@ -98,9 +72,7 @@ Scope {
     // notification center handler
     NotificationCenter {
         visible: root.centerOpen
-
-        historyModel: history
-
+        historyModel: h
         onCloseRequested: root.centerOpen = false
     }
 }

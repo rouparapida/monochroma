@@ -3,11 +3,9 @@ import QtQuick
 
 QtObject {
 	id: button
-
 	required property string command
 	required property string text
 	required property string icon
-
 	property var keybind: null
 
 	readonly property var process: Process {

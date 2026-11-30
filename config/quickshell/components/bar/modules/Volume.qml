@@ -61,10 +61,8 @@ Item {
     // retrieves the current default audio output device
     Process {
         id: defaultSinkProcess
-
         command: ["pactl", "get-default-sink"]
         running: true
-
         stdout: StdioCollector {
             onStreamFinished: {
                 const name = this.text.trim()
@@ -83,9 +81,7 @@ Item {
     // retrieves detailed information about available audio outputs
     Process {
         id: sinkListProcess
-
         command: ["pactl", "list", "sinks"]
-
         stdout: StdioCollector {
             onStreamFinished: {
                 root.updateActivePort(this.text)
@@ -97,7 +93,6 @@ Item {
         interval: 2000
         running: true
         repeat: true
-
         onTriggered: {
             if (!defaultSinkProcess.running)
                 defaultSinkProcess.running = true
@@ -107,12 +102,11 @@ Item {
     // audio output status icon
     Text {
         id: volumeIcon
-
         anchors.centerIn: parent
         text: root.usingHeadphones ? "" : ""
+        color: Theme.colors.color1
         font.family: Theme.fonts.nerdFont
         font.pixelSize: 12
-        color: Theme.colors.color1
     }
     
     MouseArea {

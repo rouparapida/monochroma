@@ -24,12 +24,7 @@ Rectangle {
 
     // result content layout
     RowLayout {
-        anchors {
-            fill: parent
-            leftMargin: 10
-            rightMargin: 10
-        }
-
+        anchors {fill: parent; leftMargin: 10; rightMargin: 10;}
         spacing: 11
 
         // application icon

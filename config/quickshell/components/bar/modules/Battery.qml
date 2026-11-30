@@ -46,18 +46,18 @@ Row {
             return ""
         }
 
-        font.family: Theme.fonts.nerdFont
-        font.pixelSize: root.pluggedIn ? 12 : 12
         color: Theme.colors.color1
+        font.family: Theme.fonts.nerdFont
+        font.pixelSize: 12
     }
 
     // percentage label
     Text {
         anchors.verticalCenter: parent.verticalCenter
         text: root.batteryPercentage >= 0 ? root.batteryPercentage + "%" : "--%"
+        color: Theme.colors.color1
         font.family: Theme.fonts.font
         font.pixelSize: 11
         font.weight: Font.Medium
-        color: Theme.colors.color1
     }
 }

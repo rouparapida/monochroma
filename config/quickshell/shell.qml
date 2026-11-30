@@ -5,16 +5,22 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.components.bar
-import qs.components.osds
-import qs.components.logout
-import qs.components.appLauncher
 import qs.components.notifications
+import qs.components.logoutMenu
+import qs.components.osds
+import qs.components.appLauncher
 
 ShellRoot {
     Bar {}
-    VolumeOSD {}
-    BrightnessOSD {}
     Notifications {}
+    BrightnessOSD {}
+    VolumeOSD {}
+
+    AppLauncher {
+        id: appLauncher
+        maxVisibleResults: 6
+        launcherWidth: 620
+    }
 
     Logout {
         id: logout
@@ -46,12 +52,5 @@ ShellRoot {
             text: "Logout"
             icon: "󰍃"
         }
-    }
-
-    AppLauncher {
-        id: appLauncher
-
-        maxVisibleResults: 6
-        launcherWidth: 620
     }
 }

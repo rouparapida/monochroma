@@ -5,18 +5,17 @@ import "../../../colors/currentTheme.js" as Theme
 Item {
     id: root
 
-    implicitWidth: powerIcon.implicitWidth
-    implicitHeight: powerIcon.implicitHeight
+    implicitWidth: icon.implicitWidth
+    implicitHeight: icon.implicitHeight
 
     // icon
     Text {
-        id: powerIcon
-
+        id: icon
         anchors.centerIn: parent
         text: ""
+        color: Theme.colors.color1
         font.family: Theme.fonts.nerdFont
         font.pixelSize: 12
-        color: Theme.colors.color1
     }
 
     MouseArea {

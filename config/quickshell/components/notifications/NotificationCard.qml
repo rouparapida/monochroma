@@ -1,4 +1,3 @@
-
 import Quickshell.Services.Notifications
 import QtQuick
 import QtQuick.Layouts
@@ -10,29 +9,30 @@ Rectangle {
     property var notification
 
     Layout.fillWidth: true
-    height: 95
-
+    height: 85
     radius: 12
-    color: Theme.colors.color0
 
+    color: Theme.colors.color0
     border.width: 1
     border.color: Theme.colors.color13
 
     // notification timeout
     Timer {
-        running: root.notification && root.notification.urgency !== NotificationUrgency.Critical
+        running: root.notification
+                 && root.notification.urgency !== NotificationUrgency.Critical
+
         interval: 5000
+
         onTriggered: root.notification.dismiss()
     }
 
     // card content
     RowLayout {
         anchors.fill: parent
-        anchors.margins: 10
-
+        anchors.margins: 15
         spacing: 10
 
-        // application icon
+        // app icon
         Image {
             Layout.preferredHeight: 40
             Layout.preferredWidth: 40
@@ -41,20 +41,23 @@ Rectangle {
             fillMode: Image.PreserveAspectFit
 
             source: root.notification
-                ? root.notification.image || root.notification.appIcon || ""
-                : ""
+                    ? root.notification.image
+                      || root.notification.appIcon
+                      || ""
+                    : ""
 
             visible: source.toString() !== ""
         }
 
-        // notification information
+        // notification info
         ColumnLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.alignment: Qt.AlignVCenter
+
             spacing: 5
 
-            // application and time
+            // app name and indicator
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 6
@@ -73,8 +76,9 @@ Rectangle {
                     Layout.fillWidth: true
 
                     text: root.notification
-                        ? root.notification.appName || "Unknown application"
-                        : "Unknown application"
+                            ? root.notification.appName
+                              || "Unknown application"
+                            : "Unknown application"
 
                     color: Theme.colors.color9
 
@@ -91,8 +95,8 @@ Rectangle {
                 Layout.fillWidth: true
 
                 text: root.notification
-                    ? root.notification.summary
-                    : ""
+                        ? root.notification.summary
+                        : ""
 
                 color: Theme.colors.color1
 
@@ -110,8 +114,8 @@ Rectangle {
                 Layout.fillWidth: true
 
                 text: root.notification
-                    ? root.notification.body
-                    : ""
+                        ? root.notification.body
+                        : ""
 
                 visible: text !== ""
 
@@ -130,6 +134,7 @@ Rectangle {
     // dismiss notification
     MouseArea {
         anchors.fill: parent
+
         cursorShape: Qt.PointingHandCursor
 
         onClicked: {

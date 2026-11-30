@@ -25,17 +25,11 @@ PanelWindow {
     // calculate visible results height
     readonly property int visibleResultCount: Math.min(results.length, Math.max(1, maxVisibleResults))
     readonly property int resultsViewportHeight: visibleResultCount > 0
-        ? visibleResultCount * resultRowHeight + (visibleResultCount - 1) * resultsView.spacing
-        : 0
+                                                  ? visibleResultCount * resultRowHeight + (visibleResultCount - 1) * resultsView.spacing
+                                                  : 0
 
     // panel anchors
-    anchors {
-        top: true
-        bottom: true
-        left: true
-        right: true
-    }
-
+    anchors {top: true; bottom: true; left: true; right: true}
     color: "transparent"
     visible: false
     WlrLayershell.layer: WlrLayer.Overlay
@@ -158,7 +152,6 @@ PanelWindow {
     // update results when applications change
     Connections {
         target: DesktopEntries
-
         function onApplicationsChanged(): void {
             root.refreshResults()
         }
@@ -167,16 +160,14 @@ PanelWindow {
     // launcher ipc
     IpcHandler {
         target: "appLauncher"
-
-        function toggle(): void { root.toggle() }
-        function open(): void { root.open() }
-        function close(): void { root.close() }
+        function toggle(): void {root.toggle()}
+        function open(): void {root.open()}
+        function close(): void {root.close()}
     }
 
     // background overlay
     Rectangle {
         id: backdrop
-
         anchors.fill: parent
         color: Theme.colors.color14
 
@@ -190,7 +181,6 @@ PanelWindow {
     // centered launcher container
     Item {
         id: centeredContainer
-
         anchors.centerIn: parent
         width: Math.min(root.launcherWidth, parent.width - 48)
         height: launcherCard.height
@@ -198,7 +188,6 @@ PanelWindow {
         // launcher panel
         Rectangle {
             id: launcherCard
-
             width: parent.width
             height: contentColumn.implicitHeight + 28
             radius: root.cardRadius
@@ -224,22 +213,15 @@ PanelWindow {
             // launcher content layout
             Column {
                 id: contentColumn
-
-                anchors {
-                    fill: parent
-                    margins: 14
-                }
-
+                anchors {fill: parent; margins: 14}
                 spacing: 0
 
                 // search field
                 SearchField {
                     id: searchField
-
                     width: parent.width
                     height: 26
                     onTextChanged: root.refreshResults()
-
                     onKeyPressed: function(event) {
                         root.handleKey(event)
                     }
@@ -248,7 +230,6 @@ PanelWindow {
                 // search results section
                 Column {
                     id: resultsSection
-
                     width: parent.width
                     visible: searchField.text.trim().length > 0
                     spacing: 8
@@ -263,7 +244,6 @@ PanelWindow {
                     // results list
                     ListView {
                         id: resultsView
-
                         width: parent.width
                         height: root.resultsViewportHeight
                         clip: true
@@ -334,7 +314,6 @@ PanelWindow {
         // independent card border
         Rectangle {
             id: launcherBorder
-
             anchors.fill: launcherCard
             color: "transparent"
             radius: root.cardRadius
