@@ -4,6 +4,7 @@ import Quickshell.Widgets
 import Quickshell.Wayland
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Shapes
 import "../../colors/currentTheme.js" as Theme
 
 Scope {
@@ -12,12 +13,12 @@ Scope {
     property bool shouldShowOsd: false
     property bool volumeInitialized: false
 
-    // Track the default audio sink
+    // track the default audio sink
     PwObjectTracker {
         objects: [Pipewire.defaultAudioSink]
     }
 
-    // Listen for volume changes
+    // listen for volume changes
     Connections {
         target: Pipewire.defaultAudioSink?.audio
 
@@ -32,33 +33,43 @@ Scope {
         }
     }
 
-    // Hide the OSD after two seconds
+    // hide the OSD after two seconds
     Timer {
         id: hideTimer
+
         interval: 2000
+
         onTriggered: root.shouldShowOsd = false
     }
 
-    // Volume OSD window
+    // volume OSD window
     LazyLoader {
         active: root.shouldShowOsd
 
         PanelWindow {
             anchors.bottom: true
             anchors.left: true
+
             margins.bottom: 0
             margins.left: 450
+
             exclusiveZone: 0
+
             implicitWidth: 300
             implicitHeight: 40
+
             color: "transparent"
             mask: Region {}
 
             Rectangle {
+                id: osdBackground
+
                 anchors.fill: parent
+
                 radius: 0
                 topLeftRadius: height / 2
                 topRightRadius: height / 2
+
                 color: Theme.colors.color0
 
                 RowLayout {
@@ -70,7 +81,7 @@ Scope {
 
                     spacing: 10
 
-                    // Volume icon
+                    // volume icon
                     Text {
                         text: {
                             const audio = Pipewire.defaultAudioSink?.audio
@@ -89,20 +100,24 @@ Scope {
 
                         font.family: Theme.fonts.nerdFont
                         font.pixelSize: 22
+
                         color: Theme.colors.color1
+
                         verticalAlignment: Text.AlignVCenter
                     }
 
-                    // Volume level indicator
+                    // volume level indicator
                     Rectangle {
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
+
                         implicitHeight: 6
                         radius: 20
+
                         color: Theme.colors.color6
                         clip: true
 
-                        // Current volume level
+                        // current volume level
                         Rectangle {
                             anchors {
                                 left: parent.left
@@ -119,7 +134,77 @@ Scope {
                             )
 
                             radius: parent.radius
+
                             color: Theme.colors.color1
+                        }
+                    }
+                }
+
+                // top and side border
+                Shape {
+                    anchors.fill: parent
+
+                    preferredRendererType: Shape.CurveRenderer
+
+                    ShapePath {
+                        fillColor: "transparent"
+
+                        strokeColor: Theme.colors.color13
+                        strokeWidth: 1
+
+                        // start at bottom-left
+                        startX: 0.5
+                        startY: osdBackground.height - 0.5
+
+                        // left side
+                        PathLine {
+                            x: 0.5
+                            y: osdBackground.topLeftRadius
+                        }
+
+                        // top-left curve
+                        PathCubic {
+                            x: osdBackground.topLeftRadius
+                            y: 0.5
+
+                            control1X: 0.5
+                            control1Y: osdBackground.topLeftRadius
+                                    - osdBackground.topLeftRadius * 0.5523
+
+                            control2X: osdBackground.topLeftRadius
+                                    - osdBackground.topLeftRadius * 0.5523
+
+                            control2Y: 0.5
+                        }
+
+                        // top edge
+                        PathLine {
+                            x: osdBackground.width
+                                    - osdBackground.topRightRadius
+                            y: 0.5
+                        }
+
+                        // top-right curve
+                        PathCubic {
+                            x: osdBackground.width - 0.5
+                            y: osdBackground.topRightRadius
+
+                            control1X: osdBackground.width
+                                    - osdBackground.topRightRadius
+                                    + osdBackground.topRightRadius * 0.5523
+
+                            control1Y: 0.5
+
+                            control2X: osdBackground.width - 0.5
+
+                            control2Y: osdBackground.topRightRadius
+                                    - osdBackground.topRightRadius * 0.5523
+                        }
+
+                        // right side
+                        PathLine {
+                            x: osdBackground.width - 0.5
+                            y: osdBackground.height - 0.5
                         }
                     }
                 }
