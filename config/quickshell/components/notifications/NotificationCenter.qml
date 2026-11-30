@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
+import QtQuick.Shapes
 import "../../colors/currentTheme.js" as Theme
 
 PanelWindow {
@@ -48,8 +49,10 @@ PanelWindow {
 
             width: 400
             height: 520
+
             radius: 0
             topLeftRadius: 12
+
             color: Theme.colors.color0
 
             // prevent clicks inside the panel from closing it
@@ -75,8 +78,11 @@ PanelWindow {
 
                     Text {
                         Layout.fillWidth: true
+
                         text: "Notifications"
+
                         color: Theme.colors.color1
+
                         font.family: Theme.fonts.font
                         font.pixelSize: 16
                         font.bold: true
@@ -84,7 +90,9 @@ PanelWindow {
 
                     Text {
                         text: "Clear all"
+
                         color: Theme.colors.color11
+
                         font.family: Theme.fonts.font
                         font.pixelSize: 11
                         font.weight: Font.Medium
@@ -94,7 +102,9 @@ PanelWindow {
 
                         MouseArea {
                             anchors.fill: parent
+
                             cursorShape: Qt.PointingHandCursor
+
                             onClicked: root.historyModel.clear()
                         }
                     }
@@ -104,6 +114,7 @@ PanelWindow {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 1
+
                     color: Theme.colors.color5
                 }
 
@@ -120,7 +131,9 @@ PanelWindow {
                                 || root.historyModel.count === 0
 
                         text: "No notifications yet"
+
                         color: Theme.colors.color10
+
                         font.family: Theme.fonts.font
                         font.pixelSize: 12
                     }
@@ -130,12 +143,15 @@ PanelWindow {
                         id: historyList
 
                         anchors.fill: parent
+
                         visible: root.historyModel
                                 && root.historyModel.count > 0
 
                         clip: true
                         spacing: 0
+
                         model: root.historyModel
+
                         boundsBehavior: Flickable.StopAtBounds
 
                         delegate: Item {
@@ -145,7 +161,6 @@ PanelWindow {
                             required property string body
                             required property string appName
                             required property string time
-
                             required property int index
 
                             width: historyList.width
@@ -155,6 +170,7 @@ PanelWindow {
                             ColumnLayout {
                                 anchors {
                                     fill: parent
+
                                     leftMargin: 10
                                     rightMargin: 10
                                     topMargin: 9
@@ -180,12 +196,15 @@ PanelWindow {
 
                                         font.family: Theme.fonts.font
                                         font.pixelSize: 10
+
                                         elide: Text.ElideRight
                                     }
 
                                     Text {
                                         text: historyCard.time
+
                                         color: Theme.colors.color9
+
                                         font.family: Theme.fonts.font
                                         font.pixelSize: 10
                                     }
@@ -194,22 +213,31 @@ PanelWindow {
                                 // notification summary
                                 Text {
                                     Layout.fillWidth: true
+
                                     text: historyCard.summary
+
                                     color: Theme.colors.color12
+
                                     font.family: Theme.fonts.font
                                     font.pixelSize: 13
                                     font.bold: true
+
                                     elide: Text.ElideRight
                                 }
 
                                 // notification body
                                 Text {
                                     Layout.fillWidth: true
+
                                     text: historyCard.body
+
                                     visible: text !== ""
+
                                     color: Theme.colors.color10
+
                                     font.family: Theme.fonts.font
                                     font.pixelSize: 11
+
                                     elide: Text.ElideRight
                                 }
                             }
@@ -226,11 +254,51 @@ PanelWindow {
                                 }
 
                                 height: 1
+
                                 color: Theme.colors.color5
+
                                 visible: historyCard.index
                                          < historyList.count - 1
                             }
                         }
+                    }
+                }
+            }
+
+            // top and left border
+            Shape {
+                anchors.fill: parent
+
+                preferredRendererType: Shape.CurveRenderer
+
+                ShapePath {
+                    fillColor: "transparent"
+
+                    strokeColor: Theme.colors.color13
+                    strokeWidth: 1
+
+                    startX: centerBackground.width - 0.5
+                    startY: 0.5
+
+                    PathLine {
+                        x: centerBackground.topLeftRadius
+                        y: 0.5
+                    }
+
+                    PathCubic {
+                        x: 0.5
+                        y: centerBackground.topLeftRadius
+
+                        control1X: centerBackground.topLeftRadius * 0.45
+                        control1Y: 0.5
+
+                        control2X: 0.5
+                        control2Y: centerBackground.topLeftRadius * 0.45
+                    }
+
+                    PathLine {
+                        x: 0.5
+                        y: centerBackground.height - 0.5
                     }
                 }
             }

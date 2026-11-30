@@ -107,35 +107,6 @@ PanelWindow {
                         anchors.margins: 20
                         spacing: 15
 
-                        // session header
-                        ColumnLayout {
-                            spacing: 4
-
-                            Text {
-                                text: "POWER MENU"
-                                font.family: Theme.fonts.font
-                                font.pixelSize: 10
-                                font.weight: Font.DemiBold
-                                font.letterSpacing: 2
-                                color: Theme.colors.color8
-                            }
-
-                            Text {
-                                text: "Choose an action"
-                                font.family: Theme.fonts.font
-                                font.pixelSize: 22
-                                font.weight: Font.Medium
-                                color: Theme.colors.color1
-                            }
-                        }
-
-                        // header divider
-                        Rectangle {
-                            Layout.fillWidth: true
-                            height: 0.5
-                            color: Theme.colors.color13
-                        }
-
                         // logout buttons layout
                         GridLayout {
                             Layout.fillWidth: true

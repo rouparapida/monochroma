@@ -32,7 +32,9 @@ PanelWindow {
         id: barBody
 
         anchors.fill: parent
+
         color: Theme.colors.color0
+
         radius: 0
         bottomLeftRadius: height / 2
         bottomRightRadius: height / 2
@@ -108,6 +110,76 @@ PanelWindow {
             }
 
             Power {}
+        }
+
+        // bottom and side border
+        Shape {
+            anchors.fill: parent
+
+            preferredRendererType: Shape.CurveRenderer
+
+            ShapePath {
+                fillColor: "transparent"
+
+                strokeColor: Theme.colors.color13
+                strokeWidth: 1
+
+                // start at the top-left
+                startX: 0.5
+                startY: 0.5
+
+                // left side
+                PathLine {
+                    x: 0.5
+                    y: barBody.height - barBody.bottomLeftRadius
+                }
+
+                // bottom-left curve
+                PathCubic {
+                    x: barBody.bottomLeftRadius
+                    y: barBody.height - 0.5
+
+                    control1X: 0.5
+                    control1Y: barBody.height
+                            - barBody.bottomLeftRadius
+                            + barBody.bottomLeftRadius * 0.5523
+
+                    control2X: barBody.bottomLeftRadius
+                            - barBody.bottomLeftRadius * 0.5523
+
+                    control2Y: barBody.height - 0.5
+                }
+
+                // bottom edge
+                PathLine {
+                    x: barBody.width - barBody.bottomRightRadius
+                    y: barBody.height - 0.5
+                }
+
+                // bottom-right curve
+                PathCubic {
+                    x: barBody.width - 0.5
+                    y: barBody.height - barBody.bottomRightRadius
+
+                    control1X: barBody.width
+                            - barBody.bottomRightRadius
+                            + barBody.bottomRightRadius * 0.5523
+
+                    control1Y: barBody.height - 0.5
+
+                    control2X: barBody.width - 0.5
+
+                    control2Y: barBody.height
+                            - barBody.bottomRightRadius
+                            + barBody.bottomRightRadius * 0.5523
+                }
+
+                // right side
+                PathLine {
+                    x: barBody.width - 0.5
+                    y: 0.5
+                }
+            }
         }
     }
 }
