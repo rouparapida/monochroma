@@ -28,7 +28,7 @@ Item {
                 "qs",
                 "ipc",
                 "call",
-                "notficationCenter",
+                "notificationCenter",
                 "toggle",
             ])
         }

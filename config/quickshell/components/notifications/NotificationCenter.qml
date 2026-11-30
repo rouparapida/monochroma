@@ -1,4 +1,3 @@
-
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
@@ -49,7 +48,6 @@ PanelWindow {
 
             width: 400
             height: 520
-
             radius: 0
             topLeftRadius: 12
             color: Theme.colors.color0
@@ -73,11 +71,13 @@ PanelWindow {
                 RowLayout {
                     Layout.fillWidth: true
 
+                    spacing: 8
+
                     Text {
                         Layout.fillWidth: true
-
                         text: "Notifications"
                         color: Theme.colors.color1
+                        font.family: Theme.fonts.font
                         font.pixelSize: 16
                         font.bold: true
                     }
@@ -85,16 +85,26 @@ PanelWindow {
                     Text {
                         text: "Clear all"
                         color: Theme.colors.color11
+                        font.family: Theme.fonts.font
+                        font.pixelSize: 11
+                        font.weight: Font.Medium
 
-                        visible: root.historyModel && root.historyModel.count > 0
+                        visible: root.historyModel
+                                 && root.historyModel.count > 0
 
                         MouseArea {
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
-
                             onClicked: root.historyModel.clear()
                         }
                     }
+                }
+
+                // header separator
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 1
+                    color: Theme.colors.color5
                 }
 
                 // notification content
@@ -106,10 +116,12 @@ PanelWindow {
                     Text {
                         anchors.centerIn: parent
 
-                        visible: !root.historyModel || root.historyModel.count === 0
+                        visible: !root.historyModel
+                                || root.historyModel.count === 0
 
                         text: "No notifications yet"
                         color: Theme.colors.color10
+                        font.family: Theme.fonts.font
                         font.pixelSize: 12
                     }
 
@@ -118,14 +130,15 @@ PanelWindow {
                         id: historyList
 
                         anchors.fill: parent
-                        visible: root.historyModel && root.historyModel.count > 0
-                        clip: true
-                        spacing: 8
-                        model: root.historyModel
+                        visible: root.historyModel
+                                && root.historyModel.count > 0
 
+                        clip: true
+                        spacing: 0
+                        model: root.historyModel
                         boundsBehavior: Flickable.StopAtBounds
 
-                        delegate: Rectangle {
+                        delegate: Item {
                             id: historyCard
 
                             required property string summary
@@ -133,21 +146,28 @@ PanelWindow {
                             required property string appName
                             required property string time
 
+                            required property int index
+
                             width: historyList.width
-                            height: 82
+                            height: 88
 
-                            radius: 8
-                            color: Theme.colors.color0
-
+                            // notification content
                             ColumnLayout {
-                                anchors.fill: parent
-                                anchors.margins: 10
+                                anchors {
+                                    fill: parent
+                                    leftMargin: 10
+                                    rightMargin: 10
+                                    topMargin: 9
+                                    bottomMargin: 9
+                                }
 
-                                spacing: 3
+                                spacing: 4
 
                                 // application and time
                                 RowLayout {
                                     Layout.fillWidth: true
+
+                                    spacing: 6
 
                                     Text {
                                         Layout.fillWidth: true
@@ -156,14 +176,17 @@ PanelWindow {
                                               ? historyCard.appName
                                               : "Unknown application"
 
-                                        color: Theme.colors.color12
+                                        color: Theme.colors.color9
+
+                                        font.family: Theme.fonts.font
                                         font.pixelSize: 10
                                         elide: Text.ElideRight
                                     }
 
                                     Text {
                                         text: historyCard.time
-                                        color: Theme.colors.color12
+                                        color: Theme.colors.color9
+                                        font.family: Theme.fonts.font
                                         font.pixelSize: 10
                                     }
                                 }
@@ -171,28 +194,41 @@ PanelWindow {
                                 // notification summary
                                 Text {
                                     Layout.fillWidth: true
-
                                     text: historyCard.summary
                                     color: Theme.colors.color12
-
+                                    font.family: Theme.fonts.font
                                     font.pixelSize: 13
                                     font.bold: true
-
                                     elide: Text.ElideRight
                                 }
 
                                 // notification body
                                 Text {
                                     Layout.fillWidth: true
-
                                     text: historyCard.body
                                     visible: text !== ""
-
                                     color: Theme.colors.color10
+                                    font.family: Theme.fonts.font
                                     font.pixelSize: 11
-
                                     elide: Text.ElideRight
                                 }
+                            }
+
+                            // notification separator
+                            Rectangle {
+                                anchors {
+                                    bottom: parent.bottom
+                                    left: parent.left
+                                    right: parent.right
+
+                                    leftMargin: 10
+                                    rightMargin: 10
+                                }
+
+                                height: 1
+                                color: Theme.colors.color5
+                                visible: historyCard.index
+                                         < historyList.count - 1
                             }
                         }
                     }

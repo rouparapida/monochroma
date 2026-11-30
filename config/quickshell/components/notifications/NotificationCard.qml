@@ -10,7 +10,7 @@ Rectangle {
 
     Layout.fillWidth: true
     Layout.preferredHeight: 80
-    radius: 10
+    radius: 8
     color: Theme.colors.color0
     border.width: 1
     border.color: Theme.colors.color13
