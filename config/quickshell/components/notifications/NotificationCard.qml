@@ -1,3 +1,4 @@
+
 import Quickshell.Services.Notifications
 import QtQuick
 import QtQuick.Layouts
@@ -9,36 +10,66 @@ Rectangle {
     property var notification
 
     Layout.fillWidth: true
+    Layout.minimumHeight: 85
+    Layout.preferredHeight: 85
+    Layout.maximumHeight: 85
+
     height: 85
     radius: 12
-
     color: Theme.colors.color0
+
     border.width: 1
     border.color: Theme.colors.color13
 
     // notification timeout
+    function updateTimeout() {
+        timeout.stop()
+
+        if (root.notification
+                && root.notification.urgency !== NotificationUrgency.Critical) {
+            timeout.start()
+        }
+    }
+
+    onNotificationChanged: updateTimeout()
+    Component.onCompleted: updateTimeout()
+
     Timer {
-        running: root.notification
-                 && root.notification.urgency !== NotificationUrgency.Critical
+        id: timeout
 
         interval: 5000
+        repeat: false
 
-        onTriggered: root.notification.dismiss()
+        onTriggered: {
+            if (root.notification)
+                root.notification.dismiss()
+        }
     }
 
     // card content
     RowLayout {
         anchors.fill: parent
-        anchors.margins: 15
+
+        anchors.leftMargin: 14
+        anchors.rightMargin: 14
+        anchors.topMargin: 10
+        anchors.bottomMargin: 10
+
         spacing: 10
 
-        // app icon
+        // notification image
         Image {
-            Layout.preferredHeight: 40
             Layout.preferredWidth: 40
-            Layout.alignment: Qt.AlignCenter
+            Layout.preferredHeight: 40
+            Layout.minimumWidth: 40
+            Layout.minimumHeight: 40
+            Layout.maximumWidth: 40
+            Layout.maximumHeight: 40
+
+            Layout.alignment: Qt.AlignVCenter
 
             fillMode: Image.PreserveAspectFit
+            asynchronous: true
 
             source: root.notification
                     ? root.notification.image
@@ -52,51 +83,22 @@ Rectangle {
         // notification info
         ColumnLayout {
             Layout.fillWidth: true
-            Layout.fillHeight: true
             Layout.alignment: Qt.AlignVCenter
 
-            spacing: 5
-
-            // app name and indicator
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 6
-
-                Rectangle {
-                    Layout.preferredWidth: 5
-                    Layout.preferredHeight: 5
-
-                    radius: 3
-                    color: Theme.colors.color10
-
-                    Layout.alignment: Qt.AlignVCenter
-                }
-
-                Text {
-                    Layout.fillWidth: true
-
-                    text: root.notification
-                            ? root.notification.appName
-                              || "Unknown application"
-                            : "Unknown application"
-
-                    color: Theme.colors.color9
-
-                    font.family: Theme.fonts.font
-                    font.pixelSize: 12
-                    font.weight: Font.Medium
-
-                    elide: Text.ElideRight
-                }
-            }
+            spacing: 3
 
             // notification summary
             Text {
                 Layout.fillWidth: true
+                Layout.minimumHeight: 18
+                Layout.preferredHeight: 18
+                Layout.maximumHeight: 18
 
                 text: root.notification
-                        ? root.notification.summary
-                        : ""
+                      ? root.notification.summary || ""
+                      : ""
+
+                textFormat: Text.PlainText
 
                 color: Theme.colors.color1
 
@@ -104,25 +106,34 @@ Rectangle {
                 font.pixelSize: 13
                 font.weight: Font.DemiBold
 
-                maximumLineCount: 2
-                wrapMode: Text.Wrap
+                verticalAlignment: Text.AlignVCenter
+
+                maximumLineCount: 1
+                wrapMode: Text.NoWrap
                 elide: Text.ElideRight
             }
 
             // notification body
             Text {
                 Layout.fillWidth: true
+                Layout.minimumHeight: 32
+                Layout.preferredHeight: 32
+                Layout.maximumHeight: 32
 
                 text: root.notification
-                        ? root.notification.body
-                        : ""
+                      ? root.notification.body || ""
+                      : ""
 
                 visible: text !== ""
+
+                textFormat: Text.PlainText
 
                 color: Theme.colors.color12
 
                 font.family: Theme.fonts.font
                 font.pixelSize: 12
+
+                verticalAlignment: Text.AlignVCenter
 
                 maximumLineCount: 2
                 wrapMode: Text.Wrap
