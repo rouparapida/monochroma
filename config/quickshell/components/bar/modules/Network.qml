@@ -39,6 +39,7 @@ Item {
     // icon
     Text {
         id: icon
+
         anchors.centerIn: parent
         text: root.wifiIcon
         color: Theme.colors.color1
@@ -50,6 +51,7 @@ Item {
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
+        
         onClicked: {
             Quickshell.execDetached([
                 "kitty",

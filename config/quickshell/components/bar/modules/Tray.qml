@@ -18,6 +18,7 @@ Item {
     // main system tray layout
     Row {
         id: contentRow
+        
         spacing: 6
 
         // creates an icon for each available system tray item

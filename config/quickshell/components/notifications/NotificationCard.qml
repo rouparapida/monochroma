@@ -33,6 +33,7 @@ Rectangle {
 
     Timer {
         id: timeout
+        
         interval: 5000
         repeat: false
 

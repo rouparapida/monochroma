@@ -68,6 +68,7 @@ PanelWindow {
                 // session panel
                 Rectangle {
                     id: sessionPanel
+
                     anchors.centerIn: parent
                     width: Math.min(parent.width * 0.46, 620)
                     height: content.implicitHeight + 40
@@ -85,6 +86,7 @@ PanelWindow {
                     // session panel layout
                     ColumnLayout {
                         id: content
+
                         anchors.fill: parent
                         anchors.margins: 20
                         spacing: 15
@@ -102,6 +104,7 @@ PanelWindow {
 
                                 delegate: Rectangle {
                                     id: button
+
                                     required property LogoutButton modelData
 
                                     Layout.fillWidth: true
@@ -146,6 +149,7 @@ PanelWindow {
                                     // button interaction
                                     MouseArea {
                                         id: ma
+                                        
                                         anchors.fill: parent
                                         hoverEnabled: true
                                         cursorShape: Qt.PointingHandCursor

@@ -11,6 +11,7 @@ Item {
     // icon
     Text {
         id: icon
+        
         anchors.centerIn: parent
         text: ""
         color: Theme.colors.color1
@@ -21,6 +22,7 @@ Item {
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
+
         onClicked: {
             Quickshell.execDetached([
                 "qs",

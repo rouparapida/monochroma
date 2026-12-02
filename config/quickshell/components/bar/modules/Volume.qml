@@ -10,8 +10,8 @@ Item {
     property string defaultSinkName: ""
     property bool usingHeadphones: false
 
-    implicitWidth: volumeIcon.implicitWidth
-    implicitHeight: volumeIcon.implicitHeight
+    implicitWidth: icon.implicitWidth
+    implicitHeight: icon.implicitHeight
 
     // Identifies the active audio output port
     function updateActivePort(output) {
@@ -61,6 +61,7 @@ Item {
     // retrieves the current default audio output device
     Process {
         id: defaultSinkProcess
+
         command: ["pactl", "get-default-sink"]
         running: true
         stdout: StdioCollector {
@@ -81,6 +82,7 @@ Item {
     // retrieves detailed information about available audio outputs
     Process {
         id: sinkListProcess
+
         command: ["pactl", "list", "sinks"]
         stdout: StdioCollector {
             onStreamFinished: {
@@ -101,7 +103,8 @@ Item {
 
     // audio output status icon
     Text {
-        id: volumeIcon
+        id: icon
+
         anchors.centerIn: parent
         text: root.usingHeadphones ? "" : ""
         color: Theme.colors.color1
@@ -112,6 +115,7 @@ Item {
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
+
         onClicked: {
             Quickshell.execDetached([
                 "pavucontrol",

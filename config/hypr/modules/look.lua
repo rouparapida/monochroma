@@ -3,7 +3,7 @@ hl.config({
     general = {
         gaps_in = 4,
         gaps_out = 8,
-        border_size = 1,
+        border_size = 2,
 
         col = {
             active_border = "rgba(ffffff14)",
@@ -23,7 +23,7 @@ hl.config({
         inactive_opacity = 1.0,
 
         shadow = {
-            enabled = true,
+            enabled = false,
             range = 14,
             render_power = 3,
             color = 0x44000000,

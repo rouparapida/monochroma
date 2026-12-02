@@ -7,23 +7,23 @@ import "../../colors/currentTheme.js" as Theme
 
 PanelWindow {
     id: root 
-    property int barH: 30
-    property int horizonatalPadd: 12
+
+    property int barH: 28
+    property int horizonatalPadd: 10
     property int moduleSpc: 10
 
     anchors {top: true; left: true; right: true}
-    margins {top: 4; left: 150; right: 150}
+    margins {top: 0; left: 0; right: 0}
     implicitHeight: barH
     color: "transparent"
 
     // bar body
     Rectangle {
         id: bar
+        
         anchors.fill: parent
         color: Theme.colors.color0
-        radius: height / 2
-        border.width: 1
-        border.color: Theme.colors.color13
+        radius: 0
 
         // left modules
         RowLayout {
@@ -38,13 +38,6 @@ PanelWindow {
             spacing: root.moduleSpc
 
             Search {}
-
-            Rectangle {
-                width: 1
-                height: 8
-                color: Theme.colors.color6
-            }
-
             Workspaces {}
 
             Rectangle {

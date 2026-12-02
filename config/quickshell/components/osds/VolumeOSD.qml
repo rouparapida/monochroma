@@ -9,6 +9,7 @@ import "../../colors/currentTheme.js" as Theme
 
 Scope {
     id: root
+
     property bool shouldShowOsd: false
     property bool volumeInitialized: false
 
@@ -35,6 +36,7 @@ Scope {
     // hide the OSD after two seconds
     Timer {
         id: hideTimer
+
         interval: 2000
         onTriggered: root.shouldShowOsd = false
     }
@@ -56,6 +58,7 @@ Scope {
 
             Rectangle {
                 id: osdBackground
+                
                 anchors.fill: parent
                 radius: 0
                 topLeftRadius: height / 2

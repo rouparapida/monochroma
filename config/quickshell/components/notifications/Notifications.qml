@@ -9,13 +9,12 @@ Scope {
     property bool centerOpen: false
 
     // notification history
-    ListModel {
-        id: h
-    }
+    ListModel {id: h}
 
     // notification server
     NotificationServer {
         id: server
+
         actionsSupported: true
         bodySupported: true
         imageSupported: true
@@ -45,6 +44,7 @@ Scope {
     // notification popup handler
     PanelWindow {
         id: popupWindow
+        
         visible: !root.centerOpen
         anchors {bottom: true; right: true}
         margins {bottom: 10; right: 10}

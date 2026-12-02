@@ -9,6 +9,7 @@ import "../../colors/currentTheme.js" as Theme
 
 Scope {
     id: root
+
     property real currentBrightness: 0
     property bool initialized: false
     property bool shouldShowOsd: false
@@ -52,6 +53,7 @@ Scope {
         interval: 250
         running: true
         repeat: true
+
         onTriggered: {
             if (!brightnessProcess.running)
                 brightnessProcess.running = true
@@ -62,6 +64,7 @@ Scope {
     Timer {
         id: hideTimer
         interval: 2000
+
         onTriggered: root.shouldShowOsd = false
     }
 
@@ -82,6 +85,7 @@ Scope {
 
             Rectangle {
                 id: osdBackground
+                
                 anchors.fill: parent
                 radius: 0
                 topLeftRadius: height / 2

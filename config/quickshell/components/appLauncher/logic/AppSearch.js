@@ -1,4 +1,3 @@
-//.pragma library
 // convert values into searchable text
 function asText(value) {
     if (value === undefined || value === null)

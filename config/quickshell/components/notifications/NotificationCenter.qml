@@ -12,7 +12,7 @@ PanelWindow {
     signal closeRequested()
 
     anchors {top: true; bottom: true; left: true; right: true}
-    margins {top: 0; bottom: 0; left: 0; right: 18;}
+    margins {top: 0; bottom: 0; left: 0; right: 0;}
     color: "transparent"
 
     // outside click detection
@@ -27,10 +27,13 @@ PanelWindow {
         // notification center panel
         Rectangle {
             id: centerBackground
+            
             anchors {right: parent.right; verticalCenter: parent.verticalCenter; rightMargin: 0}
             width: 390
             height: Math.min(parent.height - 32, 800)
-            radius: 18
+            radius: 0
+            topLeftRadius: 16
+            bottomLeftRadius: 16
             color: Theme.colors.color0
 
             // prevent clicks inside the panel from closing it
@@ -209,8 +212,6 @@ PanelWindow {
                             height: 90
                             radius: 12
                             color: Theme.colors.color2
-                            border.width: 1
-                            border.color: Theme.colors.color13
 
                             // notification content
                             ColumnLayout {

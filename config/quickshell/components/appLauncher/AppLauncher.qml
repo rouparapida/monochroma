@@ -9,52 +9,140 @@ import "logic/AppSearch.js" as AppSearch
 PanelWindow {
     id: root
 
-    // public configuration
     property int maxVisibleResults: 6
     property int maxResults: 80
-    property int resultRowHeight: 42
-    property int launcherWidth: 600
-    property int cardRadius: 12
-    property var extraEntries: []
+    property int resultRowHeight: 36
+    property int launcherWidth: 560
+    property int cardRadius: 16
 
-    // launcher state
+    property var searchEntries: []
+    property var extraEntries: []
+    property var allResults: []
     property var results: []
+
     property int selectedIndex: 0
     property bool closing: false
 
     // calculate visible results height
-    readonly property int visibleResultCount: Math.min(results.length, Math.max(1, maxVisibleResults))
-    readonly property int resultsViewportHeight: visibleResultCount > 0
-                                                  ? visibleResultCount * resultRowHeight + (visibleResultCount - 1) * resultsView.spacing
-                                                  : 0
+    readonly property int visibleResultCount:
+        Math.min(results.length, Math.max(0, maxVisibleResults))
 
-    // panel anchors
-    anchors {top: true; bottom: true; left: true; right: true}
+    readonly property int resultsViewportHeight:
+        visibleResultCount > 0
+        ? visibleResultCount * resultRowHeight
+          + (visibleResultCount - 1) * resultsView.spacing
+        : 0
+
+    anchors {
+        top: true
+        bottom: true
+        left: true
+        right: true
+    }
+
     color: "transparent"
     visible: false
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
     exclusionMode: ExclusionMode.Ignore
 
-    // refresh search results
+    // build and cache the application catalog
+    function rebuildSearchEntries(): void {
+        let entries = DesktopEntries.applications.values.concat(extraEntries)
+
+        // sort applications alphabetically
+        entries.sort(function(a, b) {
+            const nameA = String(
+                (a && (a.name || a.id)) || ""
+            ).toLowerCase()
+
+            const nameB = String(
+                (b && (b.name || b.id)) || ""
+            ).toLowerCase()
+
+            if (nameA < nameB)
+                return -1
+
+            if (nameA > nameB)
+                return 1
+
+            return 0
+        })
+
+        searchEntries = entries
+
+        // create the initial list model
+        allResults = entries.map(function(entry) {
+            return { entry: entry }
+        })
+
+        refreshResults()
+    }
+
+    // refresh the displayed results
     function refreshResults(): void {
-        const entries = DesktopEntries.applications.values.concat(extraEntries)
-        results = AppSearch.search(entries, searchField.text, maxResults)
+        searchTimer.stop()
+
+        const query = searchField.text.trim()
+
+        // show the complete catalog when search is empty
+        if (query.length === 0) {
+            results = allResults
+        } else {
+            // filter the cached catalog
+            results = AppSearch.search(
+                searchEntries,
+                query,
+                maxResults
+            )
+        }
+
         selectedIndex = 0
 
         Qt.callLater(function() {
-            resultsView.positionViewAtBeginning()
+            if (root.results.length > 0)
+                resultsView.positionViewAtBeginning()
         })
     }
 
+    // schedule search
+    function scheduleResultsRefresh(): void {searchTimer.restart()}
+
+    // search debounce
+    Timer {
+        id: searchTimer
+        interval: 50
+        repeat: false
+
+        onTriggered: root.refreshResults()
+    }
+
+    // load application catalog on startup
+    Component.onCompleted: {rebuildSearchEntries()}
+
+    // update catalog when applications change
+    Connections {
+        target: DesktopEntries
+
+        function onApplicationsChanged(): void {
+            root.rebuildSearchEntries()
+        }
+    }
+
+    // update catalog when custom entries change
+    onExtraEntriesChanged: {rebuildSearchEntries()}
+
     // open launcher
     function open(): void {
+        searchTimer.stop()
         hideAnimation.stop()
         showAnimation.stop()
+
         closing = false
 
         searchField.text = ""
         refreshResults()
+
         visible = true
 
         backdrop.opacity = 0
@@ -73,11 +161,13 @@ PanelWindow {
             return
 
         closing = true
+
+        searchTimer.stop()
         showAnimation.stop()
         hideAnimation.start()
     }
 
-    // toggle launcher visibility
+    // toggle launcher
     function toggle(): void {
         if (visible && !closing)
             close()
@@ -85,15 +175,28 @@ PanelWindow {
             open()
     }
 
-    // navigate search results
+    // launcher ipc
+    IpcHandler {
+        target: "appLauncher"
+
+        function toggle(): void { root.toggle() }
+        function open(): void { root.open() }
+        function close(): void { root.close() }
+    }
+
+    // navigate results
     function moveSelection(direction: int): void {
         if (results.length === 0)
             return
 
-        selectedIndex = (selectedIndex + direction + results.length) % results.length
+        selectedIndex =
+            (selectedIndex + direction + results.length) % results.length
 
         Qt.callLater(function() {
-            resultsView.positionViewAtIndex(selectedIndex, ListView.Contain)
+            resultsView.positionViewAtIndex(
+                root.selectedIndex,
+                ListView.Contain
+            )
         })
     }
 
@@ -103,6 +206,7 @@ PanelWindow {
             return
 
         const entry = results[selectedIndex].entry
+
         if (!entry)
             return
 
@@ -143,134 +247,127 @@ PanelWindow {
             close()
             event.accepted = true
             break
-
-        default:
-            break
         }
-    }
-
-    // update results when applications change
-    Connections {
-        target: DesktopEntries
-        function onApplicationsChanged(): void {
-            root.refreshResults()
-        }
-    }
-
-    // launcher ipc
-    IpcHandler {
-        target: "appLauncher"
-        function toggle(): void {root.toggle()}
-        function open(): void {root.open()}
-        function close(): void {root.close()}
     }
 
     // background overlay
     Rectangle {
         id: backdrop
-        anchors.fill: parent
-        color: Theme.colors.color14
 
-        // close launcher when clicking outside
+        anchors.fill: parent
+        color: "transparent"
+
         MouseArea {
             anchors.fill: parent
             onClicked: root.close()
         }
     }
 
-    // centered launcher container
+    // launcher container
     Item {
-        id: centeredContainer
-        anchors.centerIn: parent
+        id: launcherContainer
+
+        anchors {
+            horizontalCenter: parent.horizontalCenter
+            bottom: parent.bottom
+            bottomMargin: root.panelBottomMargin
+        }
+
         width: Math.min(root.launcherWidth, parent.width - 48)
         height: launcherCard.height
 
         // launcher panel
         Rectangle {
             id: launcherCard
+
             width: parent.width
             height: contentColumn.implicitHeight + 28
-            radius: root.cardRadius
+
+            radius: 0
+            topRightRadius: cardRadius
+            topLeftRadius: cardRadius
             color: Theme.colors.color0
+
             opacity: 0
             scale: 0.985
+            transformOrigin: Item.Bottom
+
             clip: true
 
-            // animate panel resizing
             Behavior on height {
                 NumberAnimation {
-                    duration: 250
+                    duration: 160
                     easing.type: Easing.OutCubic
                 }
             }
 
-            // prevent clicks inside panel from closing it
+            // keep clicks inside the panel
             MouseArea {
                 anchors.fill: parent
                 onClicked: mouse.accepted = true
             }
 
-            // launcher content layout
+            // content
             Column {
                 id: contentColumn
-                anchors {fill: parent; margins: 14}
-                spacing: 0
 
-                // search field
-                SearchField {
-                    id: searchField
-                    width: parent.width
-                    height: 26
-                    onTextChanged: root.refreshResults()
-                    onKeyPressed: function(event) {
-                        root.handleKey(event)
-                    }
+                anchors {
+                    fill: parent
+                    margins: 14
                 }
 
-                // search results section
+                spacing: 10
+
+                // application list
                 Column {
                     id: resultsSection
+
                     width: parent.width
-                    visible: searchField.text.trim().length > 0
-                    spacing: 8
 
-                    // results divider
-                    Rectangle {
-                        width: parent.width
-                        height: 1
-                        color: Theme.colors.color13
-                    }
+                    visible: root.results.length > 0
+                             || searchField.text.trim().length > 0
 
-                    // results list
+                    spacing: 6
+
+                    // application results
                     ListView {
                         id: resultsView
+
                         width: parent.width
                         height: root.resultsViewportHeight
+
+                        visible: root.results.length > 0
+
                         clip: true
                         spacing: 2
+
                         model: root.results
                         currentIndex: root.selectedIndex
+
                         boundsBehavior: Flickable.StopAtBounds
                         reuseItems: true
+                        cacheBuffer: root.resultRowHeight * 2
 
-                        // result item
                         delegate: ResultRow {
                             required property var modelData
                             required property int index
 
                             width: resultsView.width
                             height: root.resultRowHeight
+
                             entry: modelData.entry
                             selected: index === root.selectedIndex
+
                             foregroundColor: Theme.colors.color1
-                            selectionColor: Theme.colors.color2
+                            selectionColor: Theme.colors.color1
+
                             fontFamily: Theme.fonts.font
                             iconFontFamily: Theme.fonts.nerdFont
 
-                            // update selection on hover
-                            onHovered: root.selectedIndex = index
+                            onHovered: {
+                                root.selectedIndex = index
+                            }
 
-                            // launch clicked result
                             onActivated: {
                                 root.selectedIndex = index
                                 root.launchSelected()
@@ -282,46 +379,42 @@ PanelWindow {
                     Item {
                         width: parent.width
                         height: 42
-                        visible: root.results.length === 0
 
-                        // empty state message
+                        visible: root.results.length === 0
+                                 && searchField.text.trim().length > 0
+
                         Column {
                             anchors.centerIn: parent
                             spacing: 3
 
                             Text {
                                 anchors.horizontalCenter: parent.horizontalCenter
+
                                 text: "No applications found"
                                 color: Theme.colors.color1
+
                                 font.family: Theme.fonts.font
                                 font.pixelSize: 12
                                 font.weight: Font.Medium
                             }
-
-                            Text {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                text: "Try another search term"
-                                color: Theme.colors.color8
-                                font.family: Theme.fonts.font
-                                font.pixelSize: 10
-                            }
                         }
                     }
                 }
-            }
-        }
 
-        // independent card border
-        Rectangle {
-            id: launcherBorder
-            anchors.fill: launcherCard
-            color: "transparent"
-            radius: root.cardRadius
-            border.width: 1
-            border.color: Theme.colors.color13
-            opacity: launcherCard.opacity
-            scale: launcherCard.scale
-            z: 1
+                // search field
+                SearchField {
+                    id: searchField
+
+                    width: parent.width
+                    height: 36
+
+                    onTextChanged: root.scheduleResultsRefresh()
+
+                    onKeyPressed: function(event) {
+                        root.handleKey(event)
+                    }
+                }
+            }
         }
     }
 
@@ -385,7 +478,6 @@ PanelWindow {
             easing.type: Easing.InCubic
         }
 
-        // hide panel after animation
         onFinished: {
             root.visible = false
             root.closing = false
