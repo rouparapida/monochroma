@@ -1,4 +1,3 @@
-
 import Quickshell.Services.Notifications
 import QtQuick
 import QtQuick.Layouts
@@ -13,11 +12,9 @@ Rectangle {
     Layout.minimumHeight: 85
     Layout.preferredHeight: 85
     Layout.maximumHeight: 85
-
     height: 85
     radius: 12
     color: Theme.colors.color0
-
     border.width: 1
     border.color: Theme.colors.color13
 
@@ -36,7 +33,6 @@ Rectangle {
 
     Timer {
         id: timeout
-
         interval: 5000
         repeat: false
 
@@ -49,7 +45,6 @@ Rectangle {
     // card content
     RowLayout {
         anchors.fill: parent
-
         anchors.leftMargin: 14
         anchors.rightMargin: 14
         anchors.topMargin: 10
@@ -65,9 +60,7 @@ Rectangle {
             Layout.minimumHeight: 40
             Layout.maximumWidth: 40
             Layout.maximumHeight: 40
-
             Layout.alignment: Qt.AlignVCenter
-
             fillMode: Image.PreserveAspectFit
             asynchronous: true
 
@@ -99,15 +92,11 @@ Rectangle {
                       : ""
 
                 textFormat: Text.PlainText
-
                 color: Theme.colors.color1
-
                 font.family: Theme.fonts.font
                 font.pixelSize: 13
                 font.weight: Font.DemiBold
-
                 verticalAlignment: Text.AlignVCenter
-
                 maximumLineCount: 1
                 wrapMode: Text.NoWrap
                 elide: Text.ElideRight
@@ -125,16 +114,11 @@ Rectangle {
                       : ""
 
                 visible: text !== ""
-
                 textFormat: Text.PlainText
-
                 color: Theme.colors.color12
-
                 font.family: Theme.fonts.font
                 font.pixelSize: 12
-
                 verticalAlignment: Text.AlignVCenter
-
                 maximumLineCount: 2
                 wrapMode: Text.Wrap
                 elide: Text.ElideRight
@@ -145,9 +129,7 @@ Rectangle {
     // dismiss notification
     MouseArea {
         anchors.fill: parent
-
         cursorShape: Qt.PointingHandCursor
-
         onClicked: {
             if (root.notification)
                 root.notification.dismiss()
