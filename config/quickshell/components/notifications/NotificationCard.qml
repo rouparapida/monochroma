@@ -13,10 +13,8 @@ Rectangle {
     Layout.preferredHeight: 85
     Layout.maximumHeight: 85
     height: 85
-    radius: 12
+    radius: 10
     color: Theme.colors.color0
-    border.width: 1
-    border.color: Theme.colors.color13
 
     // notification timeout
     function updateTimeout() {

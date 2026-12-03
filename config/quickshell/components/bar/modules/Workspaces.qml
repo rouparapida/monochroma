@@ -58,6 +58,7 @@ Row {
             readonly property bool isOccupied: workspace !== null
 
             anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+            
             // active workspace is a pill, inactives are circles
             width: isFocused ? root.activeWidth : root.indicatorSize
             height: isFocused ? root.indicatorHeight : root.indicatorSize

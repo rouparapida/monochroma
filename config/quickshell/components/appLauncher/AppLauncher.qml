@@ -14,6 +14,7 @@ PanelWindow {
     property int resultRowHeight: 36
     property int launcherWidth: 680
     property int cardRadius: 16
+    property int panelBottomMargin: 0
 
     property var searchEntries: []
     property var extraEntries: []
@@ -21,9 +22,11 @@ PanelWindow {
     property var results: []
 
     property int selectedIndex: 0
+
+    property real visualOffset: 0
+    property real visualOpacity: 1
     property bool closing: false
 
-    // calculate visible results height
     readonly property int visibleResultCount:
         Math.min(results.length, Math.max(0, maxVisibleResults))
 
@@ -42,15 +45,54 @@ PanelWindow {
 
     color: "transparent"
     visible: false
+
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
     exclusionMode: ExclusionMode.Ignore
+
+    // opening animation
+    ParallelAnimation {
+        id: openAnimation
+
+        NumberAnimation {
+            target: root
+            property: "visualOffset"
+            to: 0
+            duration: 300
+            easing.type: Easing.OutCubic
+        }
+
+        NumberAnimation {
+            target: root
+            property: "visualOpacity"
+            to: 1
+            duration: 200
+            easing.type: Easing.OutCubic
+        }
+    }
+
+    // closing animation
+    NumberAnimation {
+        id: closeAnimation
+
+        target: root
+        property: "visualOpacity"
+        to: 0
+        duration: 180
+        easing.type: Easing.InCubic
+
+        onStopped: {
+            if (root.closing) {
+                root.visible = false
+                root.closing = false
+            }
+        }
+    }
 
     // build and cache the application catalog
     function rebuildSearchEntries(): void {
         let entries = DesktopEntries.applications.values.concat(extraEntries)
 
-        // sort applications alphabetically
         entries.sort(function(a, b) {
             const nameA = String(
                 (a && (a.name || a.id)) || ""
@@ -71,7 +113,6 @@ PanelWindow {
 
         searchEntries = entries
 
-        // create the initial list model
         allResults = entries.map(function(entry) {
             return { entry: entry }
         })
@@ -85,11 +126,9 @@ PanelWindow {
 
         const query = searchField.text.trim()
 
-        // show the complete catalog when search is empty
         if (query.length === 0) {
             results = allResults
         } else {
-            // filter the cached catalog
             results = AppSearch.search(
                 searchEntries,
                 query,
@@ -106,7 +145,9 @@ PanelWindow {
     }
 
     // schedule search
-    function scheduleResultsRefresh(): void {searchTimer.restart()}
+    function scheduleResultsRefresh(): void {
+        searchTimer.restart()
+    }
 
     // search debounce
     Timer {
@@ -118,7 +159,9 @@ PanelWindow {
     }
 
     // load application catalog on startup
-    Component.onCompleted: {rebuildSearchEntries()}
+    Component.onCompleted: {
+        rebuildSearchEntries()
+    }
 
     // update catalog when applications change
     Connections {
@@ -130,27 +173,31 @@ PanelWindow {
     }
 
     // update catalog when custom entries change
-    onExtraEntriesChanged: {rebuildSearchEntries()}
+    onExtraEntriesChanged: {
+        rebuildSearchEntries()
+    }
 
     // open launcher
     function open(): void {
         searchTimer.stop()
-        hideAnimation.stop()
-        showAnimation.stop()
-
-        closing = false
 
         searchField.text = ""
         refreshResults()
 
+        closing = false
+        closeAnimation.stop()
+        openAnimation.stop()
+
+        if (!visible) {
+            visualOffset = launcherCard.height + panelBottomMargin + 24
+            visualOpacity = 0
+        }
+
         visible = true
 
-        backdrop.opacity = 0
-        launcherCard.opacity = 0
-        launcherCard.scale = 0.985
+        openAnimation.start()
 
         Qt.callLater(function() {
-            showAnimation.start()
             searchField.focusInput()
         })
     }
@@ -160,11 +207,12 @@ PanelWindow {
         if (!visible || closing)
             return
 
-        closing = true
-
         searchTimer.stop()
-        showAnimation.stop()
-        hideAnimation.start()
+
+        openAnimation.stop()
+
+        closing = true
+        closeAnimation.start()
     }
 
     // toggle launcher
@@ -276,6 +324,20 @@ PanelWindow {
         width: Math.min(root.launcherWidth, parent.width - 48)
         height: launcherCard.height
 
+        opacity: root.visualOpacity
+
+        transform: Translate {
+            y: root.visualOffset
+        }
+
+        // animate width changes
+        Behavior on width {
+            NumberAnimation {
+                duration: 220
+                easing.type: Easing.OutCubic
+            }
+        }
+
         // launcher panel
         Rectangle {
             id: launcherCard
@@ -288,15 +350,12 @@ PanelWindow {
             topLeftRadius: cardRadius
             color: Theme.colors.color0
 
-            opacity: 0
-            scale: 0.985
-            transformOrigin: Item.Bottom
-
             clip: true
 
+            // animate height changes
             Behavior on height {
                 NumberAnimation {
-                    duration: 160
+                    duration: 220
                     easing.type: Easing.OutCubic
                 }
             }
@@ -415,72 +474,6 @@ PanelWindow {
                     }
                 }
             }
-        }
-    }
-
-    // opening animation
-    ParallelAnimation {
-        id: showAnimation
-
-        NumberAnimation {
-            target: backdrop
-            property: "opacity"
-            from: 0
-            to: 1
-            duration: 130
-            easing.type: Easing.OutCubic
-        }
-
-        NumberAnimation {
-            target: launcherCard
-            property: "opacity"
-            from: 0
-            to: 1
-            duration: 150
-            easing.type: Easing.OutCubic
-        }
-
-        NumberAnimation {
-            target: launcherCard
-            property: "scale"
-            from: 0.985
-            to: 1
-            duration: 170
-            easing.type: Easing.OutCubic
-        }
-    }
-
-    // closing animation
-    ParallelAnimation {
-        id: hideAnimation
-
-        NumberAnimation {
-            target: backdrop
-            property: "opacity"
-            to: 0
-            duration: 110
-            easing.type: Easing.InCubic
-        }
-
-        NumberAnimation {
-            target: launcherCard
-            property: "opacity"
-            to: 0
-            duration: 110
-            easing.type: Easing.InCubic
-        }
-
-        NumberAnimation {
-            target: launcherCard
-            property: "scale"
-            to: 0.985
-            duration: 110
-            easing.type: Easing.InCubic
-        }
-
-        onFinished: {
-            root.visible = false
-            root.closing = false
         }
     }
 }
