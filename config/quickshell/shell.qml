@@ -3,24 +3,15 @@
 
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import qs.components.bar
 import qs.components.notifications
 import qs.components.logoutMenu
-import qs.components.osds
 import qs.components.appLauncher
 
 ShellRoot {
     Bar {}
     Notifications {}
-    BrightnessOSD {}
-    VolumeOSD {}
-
-    AppLauncher {
-        id: appLauncher
-        maxVisibleResults: 6
-        launcherWidth: 620
-    }
+    AppLauncher {}
 
     Logout {
         id: logout

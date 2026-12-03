@@ -12,7 +12,7 @@ PanelWindow {
     property int maxVisibleResults: 6
     property int maxResults: 80
     property int resultRowHeight: 36
-    property int launcherWidth: 560
+    property int launcherWidth: 680
     property int cardRadius: 16
 
     property var searchEntries: []
