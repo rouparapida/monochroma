@@ -9,11 +9,11 @@ PanelWindow {
     id: root 
 
     property int barH: 28
-    property int horizonatalPadd: 10
-    property int moduleSpc: 10
+    property int horizonatalPadd: 11
+    property int moduleSpc: 11
 
     anchors {top: true; left: true; right: true}
-    margins {top: 0; left: 0; right: 0}
+    margins {top: 0; left: 100; right: 100}
     implicitHeight: barH
     color: "transparent"
 
@@ -24,6 +24,8 @@ PanelWindow {
         anchors.fill: parent
         color: Theme.colors.color0
         radius: 0
+        bottomLeftRadius: 16
+        bottomRightRadius: 16
 
         // left modules
         RowLayout {
