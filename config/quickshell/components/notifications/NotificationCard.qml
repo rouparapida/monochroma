@@ -93,7 +93,7 @@ Rectangle {
                 textFormat: Text.PlainText
                 color: Theme.colors.color1
                 font.family: Theme.fonts.font
-                font.pixelSize: 13
+                font.pixelSize: 14
                 font.weight: Font.DemiBold
                 verticalAlignment: Text.AlignVCenter
                 maximumLineCount: 1
@@ -116,7 +116,7 @@ Rectangle {
                 textFormat: Text.PlainText
                 color: Theme.colors.color12
                 font.family: Theme.fonts.font
-                font.pixelSize: 12
+                font.pixelSize: 13
                 verticalAlignment: Text.AlignVCenter
                 maximumLineCount: 2
                 wrapMode: Text.Wrap
