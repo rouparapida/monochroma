@@ -38,7 +38,7 @@ ShellRoot {
         }
 
         LogoutButton {
-            command: "loginctl terminate-user $USER"
+            command: "hyprctl dispatch 'hl.dsp.exit()'"
             keybind: Qt.Key_E
             text: "Logout"
             icon: "󰍃"
