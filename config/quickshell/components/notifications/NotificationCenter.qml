@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Wayland
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
@@ -29,6 +30,7 @@ PanelWindow {
     }
 
     color: "transparent"
+    WlrLayershell.layer: WlrLayer.Overlay
 
     // opening animation
     ParallelAnimation {

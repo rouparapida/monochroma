@@ -51,6 +51,7 @@ Scope {
         implicitWidth: 380
         implicitHeight: popupColumn.implicitHeight
         color: "transparent"
+        WlrLayershell.layer: WlrLayer.Overlay
 
         Column {
             id: popupColumn

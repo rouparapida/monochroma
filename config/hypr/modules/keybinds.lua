@@ -13,7 +13,7 @@ hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(appMenu))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("qs ipc call logout open"))
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(powerMenu))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(notificationCenter))
 
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))

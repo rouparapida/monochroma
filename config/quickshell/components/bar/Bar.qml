@@ -40,6 +40,13 @@ PanelWindow {
             spacing: root.moduleSpc
 
             Search {}
+
+            Rectangle {
+                width: 1
+                height: 8
+                color: Theme.colors.color6
+            }
+
             Workspaces {}
 
             Rectangle {
