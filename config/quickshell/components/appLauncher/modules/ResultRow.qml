@@ -42,10 +42,12 @@ Rectangle {
                     ? Quickshell.iconPath(root.entry.icon, "application-x-executable")
                     : Quickshell.iconPath("application-x-executable")
 
-            sourceSize.width: 48
-            sourceSize.height: 48
+            sourceSize.width: 84
+            sourceSize.height: 84
 
             fillMode: Image.PreserveAspectFit
+            mipmap: true
+            antialiasing: true
             smooth: true
             asynchronous: true
         }
