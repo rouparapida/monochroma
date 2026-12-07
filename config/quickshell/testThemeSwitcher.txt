@@ -1,6 +1,3 @@
-LIGHT THEME:
-cp ~/.config/kitty/colors/themes/whiteMonochroma.conf ~/.config/kitty/colors/currentColorscheme.conf && cp .config/quickshell/colors/themes/whiteMonochroma.js ~/.config/quickshell/colors/currentTheme.js && killall qs && qs & disown
-
 DARK THEME:
 cp ~/.config/kitty/colors/themes/monochroma.conf ~/.config/kitty/colors/currentColorscheme.conf && cp .config/quickshell/colors/themes/monochroma.js ~/.config/quickshell/colors/currentTheme.js && killall qs && qs & disown
 

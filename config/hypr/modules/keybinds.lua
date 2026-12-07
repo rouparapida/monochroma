@@ -4,7 +4,7 @@ local terminal = "kitty"
 local fileManager = "nemo"
 local appMenu = "qs ipc call appLauncher toggle"
 local notificationCenter = "qs ipc call notificationCenter toggle"
-local powerMenu = "qs ipc call logout open"
+local powerMenu = "qs ipc call logout toggle"
 local wallpaperPicker = "kitty -- python3 ~/.scripts/wallpaper-selector.py"
 
 -- keybinds
