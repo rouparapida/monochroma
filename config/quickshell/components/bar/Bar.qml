@@ -13,7 +13,7 @@ PanelWindow {
     property int moduleSpc: 11
 
     anchors {top: true; left: true; right: true}
-    margins {top: 0; left: 100; right: 100}
+    margins {top: 0; left: 180; right: 180}
     implicitHeight: barH
     color: "transparent"
 
