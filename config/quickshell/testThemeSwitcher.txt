@@ -1,5 +1,8 @@
 DARK THEME:
-cp ~/.config/kitty/colors/themes/monochroma.conf ~/.config/kitty/colors/currentColorscheme.conf && cp .config/quickshell/colors/themes/monochroma.js ~/.config/quickshell/colors/currentTheme.js && killall qs && qs & disown
+cp ~/.config/kitty/colors/themes/monochroma.conf ~/.config/kitty/colors/currentColorscheme.conf && cp .config/quickshell/colors/themes/monochroma.js ~/.config/quickshell/colors/currentTheme.js && killall qs && qs & disown && awww img -o eDP-1 ~/Pictures/Wallpapers/ForgottenPines.jpg --transition-type fade --transition-duration 1 --transition-fps 120
 
-OVERCAST THEME:
-cp ~/.config/kitty/colors/themes/overcast.conf ~/.config/kitty/colors/currentColorscheme.conf && cp .config/quickshell/colors/themes/overcast.js ~/.config/quickshell/colors/currentTheme.js && killall qs && qs & disown
+OLDFIELDS THEME:
+cp ~/.config/kitty/colors/themes/oldfields.conf ~/.config/kitty/colors/currentColorscheme.conf && cp ~/.config/quickshell/colors/themes/oldfields.js ~/.config/quickshell/colors/currentTheme.js && killall qs && qs & disown && awww img -o eDP-1 ~/Pictures/Wallpapers/HollowLands.jpg --transition-type fade --transition-duration 1 --transition-fps 120
+
+HIGHLAND THEME:
+cp ~/.config/kitty/colors/themes/highland.conf ~/.config/kitty/colors/currentColorscheme.conf && cp .config/quickshell/colors/themes/highland.js ~/.config/quickshell/colors/currentTheme.js && killall qs && qs & disown && awww img -o eDP-1 ~/Pictures/Wallpapers/ElderGrove.jpg --transition-type fade --transition-duration 1 --transition-fps 120
