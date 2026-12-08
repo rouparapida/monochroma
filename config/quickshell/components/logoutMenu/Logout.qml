@@ -11,22 +11,60 @@ PanelWindow {
     property bool active: false
     default property list<LogoutButton> buttons
 
+    // layout settings
+    readonly property int buttonSize: 88
+    readonly property int buttonSpacing: 12
+    readonly property int panelPadding: 15
+
+    readonly property int columnCount: Math.max(
+        1,
+        Math.min(
+            buttons.length,
+            5,
+            Math.floor(
+                Math.max(1, width - 64 + buttonSpacing)
+                / (buttonSize + buttonSpacing)
+            )
+        )
+    )
+
+    readonly property int rowCount: Math.max(
+        1,
+        Math.ceil(buttons.length / columnCount)
+    )
+
     // panel configuration
-    anchors {top: true; left: true; bottom: true; right: true}
+    anchors {
+        top: true
+        left: true
+        bottom: true
+        right: true
+    }
+
     visible: active
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore
+
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
     // public functions
-    function open(): void {active = true}
-    function close(): void {active = false}
-    function toggle(): void {active = !active}
+    function open(): void {
+        active = true
+    }
+
+    function close(): void {
+        active = false
+    }
+
+    function toggle(): void {
+        active = !active
+    }
 
     // logout ipc
     IpcHandler {
         target: "logout"
+
         function open(): void { root.open() }
         function close(): void { root.close() }
         function toggle(): void { root.toggle() }
@@ -55,127 +93,107 @@ PanelWindow {
             }
         }
 
-        // logout background
+        // background
         Rectangle {
-            color: Theme.colors.color14
             anchors.fill: parent
+            color: Theme.colors.color14
 
-            // close menu when clicking outside
             MouseArea {
                 anchors.fill: parent
                 onClicked: root.close()
+            }
 
-                // session panel
-                Rectangle {
-                    id: sessionPanel
+            // logout panel
+            Rectangle {
+                id: sessionPanel
 
-                    anchors.centerIn: parent
-                    width: Math.min(parent.width * 0.46, 620)
-                    height: content.implicitHeight + 40
-                    radius: 16
-                    color: Theme.colors.color0
+                anchors.centerIn: parent
 
-                    // prevent clicks inside the panel from closing it
-                    MouseArea {
-                        anchors.fill: parent
-                        onClicked: mouse.accepted = true
-                    }
+                width: root.columnCount * root.buttonSize
+                    + (root.columnCount - 1) * root.buttonSpacing
+                    + root.panelPadding * 2
 
-                    // session panel layout
-                    ColumnLayout {
-                        id: content
+                height: root.rowCount * root.buttonSize
+                    + (root.rowCount - 1) * root.buttonSpacing
+                    + root.panelPadding * 2
 
-                        anchors.fill: parent
-                        anchors.margins: 20
-                        spacing: 15
+                radius: 16
+                color: Theme.colors.color0
 
-                        // logout buttons layout
-                        GridLayout {
-                            Layout.fillWidth: true
-                            columns: 2
-                            columnSpacing: 10
-                            rowSpacing: 10
+                // prevent outside click
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: mouse.accepted = true
+                }
 
-                            // logout buttons
-                            Repeater {
-                                model: root.buttons
+                // button grid
+                GridLayout {
+                    anchors.fill: parent
+                    anchors.margins: root.panelPadding
 
-                                delegate: Rectangle {
-                                    id: button
+                    columns: root.columnCount
+                    columnSpacing: root.buttonSpacing
+                    rowSpacing: root.buttonSpacing
 
-                                    required property LogoutButton modelData
+                    Repeater {
+                        model: root.buttons
 
-                                    Layout.fillWidth: true
-                                    Layout.preferredHeight: 76
-                                    radius: 10
-                                    color: Theme.colors.color2
+                        delegate: Rectangle {
+                            id: buttonDelegate
 
-                                    // button hover background
-                                    Rectangle {
-                                        anchors.fill: parent
-                                        radius: parent.radius
-                                        color: Theme.colors.color3
-                                        opacity: ma.containsMouse ? 1 : 0
+                            required property LogoutButton modelData
 
-                                        Behavior on opacity {
-                                            NumberAnimation {
-                                                duration: 160
-                                                easing.type: Easing.OutCubic
-                                            }
-                                        }
-                                    }
+                            Layout.preferredWidth: root.buttonSize
+                            Layout.preferredHeight: root.buttonSize
 
-                                    // button hover border
-                                    Rectangle {
-                                        anchors.fill: parent
-                                        radius: parent.radius
-                                        color: "transparent"
-                                        opacity: ma.containsMouse ? 1 : 0
+                            radius: 12
 
-                                        Behavior on opacity {
-                                            NumberAnimation {
-                                                duration: 160
-                                                easing.type: Easing.OutCubic
-                                            }
-                                        }
-                                    }
+                            color: ma.containsMouse
+                                ? Theme.colors.color4
+                                : Theme.colors.color3
 
-                                    // button interaction
-                                    MouseArea {
-                                        id: ma
-                                        
-                                        anchors.fill: parent
-                                        hoverEnabled: true
-                                        cursorShape: Qt.PointingHandCursor
-                                        onClicked: {
-                                            root.close()
-                                            modelData.exec()
-                                        }
-                                    }
+                            Behavior on color {
+                                ColorAnimation {
+                                    duration: 150
+                                    easing.type: Easing.OutCubic
+                                }
+                            }
 
-                                    // button icon and label
-                                    RowLayout {
-                                        anchors.fill: parent
-                                        anchors.leftMargin: 18
-                                        anchors.rightMargin: 12
-                                        spacing: 14
+                            Behavior on border.color {
+                                ColorAnimation {
+                                    duration: 150
+                                    easing.type: Easing.OutCubic
+                                }
+                            }
 
-                                        Text {
-                                            text: modelData.icon
-                                            font.family: Theme.fonts.nerdFont
-                                            font.pixelSize: 25
-                                            color: Theme.colors.color1
-                                        }
+                            Behavior on scale {
+                                NumberAnimation {
+                                    duration: 150
+                                    easing.type: Easing.OutCubic
+                                }
+                            }
 
-                                        Text {
-                                            Layout.fillWidth: true
-                                            text: modelData.text
-                                            font.family: Theme.fonts.font
-                                            font.pixelSize: 14
-                                            font.weight: Font.Medium
-                                            color: Theme.colors.color1
-                                        }
-                                    }
+                            // emoji
+                            Text {
+                                anchors.centerIn: parent
+
+                                text: buttonDelegate.modelData.icon
+                                font.pixelSize: 42
+
+                                color: Theme.colors.color1
+                            }
+
+                            // interaction
+                            MouseArea {
+                                id: ma
+
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+
+                                onClicked: {
+                                    root.close()
+                                    buttonDelegate.modelData.exec()
                                 }
                             }
                         }
