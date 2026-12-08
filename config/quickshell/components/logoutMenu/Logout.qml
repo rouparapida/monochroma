@@ -72,10 +72,8 @@ PanelWindow {
                     anchors.centerIn: parent
                     width: Math.min(parent.width * 0.46, 620)
                     height: content.implicitHeight + 40
-                    radius: 10
+                    radius: 16
                     color: Theme.colors.color0
-                    border.width: 1
-                    border.color: Theme.colors.color13
 
                     // prevent clicks inside the panel from closing it
                     MouseArea {
@@ -109,16 +107,14 @@ PanelWindow {
 
                                     Layout.fillWidth: true
                                     Layout.preferredHeight: 76
-                                    radius: 6
-                                    color: "transparent"
-                                    border.color: Theme.colors.color13
-                                    border.width: 1
+                                    radius: 10
+                                    color: Theme.colors.color2
 
                                     // button hover background
                                     Rectangle {
                                         anchors.fill: parent
                                         radius: parent.radius
-                                        color: Theme.colors.color2
+                                        color: Theme.colors.color3
                                         opacity: ma.containsMouse ? 1 : 0
 
                                         Behavior on opacity {
@@ -134,8 +130,6 @@ PanelWindow {
                                         anchors.fill: parent
                                         radius: parent.radius
                                         color: "transparent"
-                                        border.color: Theme.colors.color6
-                                        border.width: 1
                                         opacity: ma.containsMouse ? 1 : 0
 
                                         Behavior on opacity {

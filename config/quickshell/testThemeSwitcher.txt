@@ -1,5 +1,5 @@
 DARK THEME:
-cp ~/.config/kitty/colors/themes/monochroma.conf ~/.config/kitty/colors/currentColorscheme.conf && cp .config/quickshell/colors/themes/monochroma.js ~/.config/quickshell/colors/currentTheme.js && killall qs && qs & disown && awww img -o eDP-1 ~/Pictures/Wallpapers/AshenSilence.jpg --transition-type fade --transition-duration 1 --transition-fps 120
+cp ~/.config/kitty/colors/themes/monochroma.conf ~/.config/kitty/colors/currentColorscheme.conf && cp .config/quickshell/colors/themes/monochroma.js ~/.config/quickshell/colors/currentTheme.js && killall qs && qs & disown && awww img -o eDP-1 ~/Pictures/Wallpapers/AshenSilence.png --transition-type fade --transition-duration 1 --transition-fps 120
 
 OLDFIELDS THEME:
 cp ~/.config/kitty/colors/themes/oldfields.conf ~/.config/kitty/colors/currentColorscheme.conf && cp ~/.config/quickshell/colors/themes/oldfields.js ~/.config/quickshell/colors/currentTheme.js && killall qs && qs & disown && awww img -o eDP-1 ~/Pictures/Wallpapers/HollowLands.jpg --transition-type fade --transition-duration 1 --transition-fps 120
