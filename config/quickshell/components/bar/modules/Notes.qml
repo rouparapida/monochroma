@@ -25,7 +25,11 @@ Item {
 
         onClicked: {
             Quickshell.execDetached([
-                "kitty", // notepad popup
+                "qs",
+                "ipc",
+                "call",
+                "notes",
+                "toggle",
             ])
         }
     }

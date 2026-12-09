@@ -7,11 +7,13 @@ import qs.components.bar
 import qs.components.notifications
 import qs.components.logoutMenu
 import qs.components.appLauncher
+import qs.components.quickNotes
 
 ShellRoot {
     Bar {}
     Notifications {}
     AppLauncher {}
+    QuickNotes {}
 
     Logout {
         id: logout
