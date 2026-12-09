@@ -10,10 +10,10 @@ PanelWindow {
 
     property int barH: 28
     property int horizonatalPadd: 11
-    property int moduleSpc: 11
+    property int moduleSpc: 3
 
     anchors {top: true; left: true; right: true}
-    margins {top: 0; left: 180; right: 180}
+    margins {top: 2; left: 0; right: 0}
     implicitHeight: barH
     color: "transparent"
 
@@ -22,10 +22,8 @@ PanelWindow {
         id: bar
         
         anchors.fill: parent
-        color: Theme.colors.color0
-        radius: 0
-        bottomLeftRadius: 16
-        bottomRightRadius: 16
+        color: "transparent"
+        radius: height / 2
 
         // left modules
         RowLayout {
@@ -39,26 +37,9 @@ PanelWindow {
 
             spacing: root.moduleSpc
 
-            Search {}
+            Capsule {Workspaces {}}
 
-            Rectangle {
-                width: 1
-                height: 8
-                color: Theme.colors.color6
-            }
-
-            Workspaces {}
-
-            Rectangle {
-                width: 1
-                height: 8
-                color: Theme.colors.color6
-            }
-
-            Tray {
-                panelWindow: root
-            }
-
+            Capsule {MediaPlayer{}}
         }
 
         // center modules
@@ -68,7 +49,12 @@ PanelWindow {
             anchors.centerIn: parent
             spacing: root.moduleSpc
 
-            Clock {}
+            Capsule {Search {}}
+
+            Capsule {Clock {}}
+
+            Capsule {Notifications{}}
+
         }
 
         // right modules
@@ -83,19 +69,11 @@ PanelWindow {
 
             spacing: root.moduleSpc
 
-            Network {}
-            Volume {}
-            Notifications {}
-            Battery {}
+            Capsule {Tray {panelWindow: root}}
 
-            Rectangle {
-                width: 1
-                height: 8
-                color: Theme.colors.color6
-            }
+            Capsule {Items {}}
 
-            Power {}
-
+            Capsule {Power {}}
         }
     }
 }

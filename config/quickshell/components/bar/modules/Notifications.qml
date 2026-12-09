@@ -5,14 +5,15 @@ import "../../../colors/currentTheme.js" as Theme
 Item {
     id: root
 
-    implicitWidth: icon.implicitWidth
+    implicitWidth: icon.implicitWidth + 1
     implicitHeight: icon.implicitHeight
 
     // icon
     Text {
         id: icon
-        
+
         anchors.centerIn: parent
+
         text: ""
         color: Theme.colors.color1
         font.family: Theme.fonts.nerdFont

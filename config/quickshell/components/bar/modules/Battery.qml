@@ -23,7 +23,7 @@ Row {
         return Math.round(raw <= 1 ? raw * 100 : raw)
     }
 
-    spacing: 4
+    spacing: 2
 
     // icon
     Text {

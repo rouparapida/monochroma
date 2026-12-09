@@ -9,7 +9,7 @@ Row {
 
     property int indicatorSize: 6
     property int indicatorHeight: 6
-    property int indicatorSpacing: 5
+    property int indicatorSpacing: 10
     property int activeWidth: 28
 
     // find highest workspace id

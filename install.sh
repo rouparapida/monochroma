@@ -88,8 +88,7 @@ echo "Installing applications and gaming"
 sudo pacman -S --needed --noconfirm \
     firefox \
     mpv \
-    nemo \
-    nemo-fileroller \
+    nautilus \
     file-roller \
     gamemode \
     wine \

@@ -1,7 +1,7 @@
 -- variables
 local mainMod = "SUPER"
 local terminal = "kitty"
-local fileManager = "nemo"
+local fileManager = "nautilus --new-window"
 local appMenu = "qs ipc call appLauncher toggle"
 local notificationCenter = "qs ipc call notificationCenter toggle"
 local powerMenu = "qs ipc call logout toggle"

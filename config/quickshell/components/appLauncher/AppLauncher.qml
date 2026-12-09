@@ -14,7 +14,6 @@ PanelWindow {
     property int resultRowHeight: 36
     property int launcherWidth: 680
     property int cardRadius: 16
-    property int panelBottomMargin: 0
 
     property var searchEntries: []
     property var extraEntries: []
@@ -22,10 +21,6 @@ PanelWindow {
     property var results: []
 
     property int selectedIndex: 0
-
-    property real visualOffset: 0
-    property real visualOpacity: 1
-    property bool closing: false
 
     readonly property int visibleResultCount:
         Math.min(results.length, Math.max(0, maxVisibleResults))
@@ -49,45 +44,6 @@ PanelWindow {
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
     exclusionMode: ExclusionMode.Ignore
-
-    // opening animation
-    ParallelAnimation {
-        id: openAnimation
-
-        NumberAnimation {
-            target: root
-            property: "visualOffset"
-            to: 0
-            duration: 300
-            easing.type: Easing.OutCubic
-        }
-
-        NumberAnimation {
-            target: root
-            property: "visualOpacity"
-            to: 1
-            duration: 200
-            easing.type: Easing.OutCubic
-        }
-    }
-
-    // closing animation
-    NumberAnimation {
-        id: closeAnimation
-
-        target: root
-        property: "visualOpacity"
-        to: 0
-        duration: 180
-        easing.type: Easing.InCubic
-
-        onStopped: {
-            if (root.closing) {
-                root.visible = false
-                root.closing = false
-            }
-        }
-    }
 
     // build and cache the application catalog
     function rebuildSearchEntries(): void {
@@ -184,18 +140,7 @@ PanelWindow {
         searchField.text = ""
         refreshResults()
 
-        closing = false
-        closeAnimation.stop()
-        openAnimation.stop()
-
-        if (!visible) {
-            visualOffset = launcherCard.height + panelBottomMargin + 24
-            visualOpacity = 0
-        }
-
         visible = true
-
-        openAnimation.start()
 
         Qt.callLater(function() {
             searchField.focusInput()
@@ -204,20 +149,16 @@ PanelWindow {
 
     // close launcher
     function close(): void {
-        if (!visible || closing)
+        if (!visible)
             return
 
         searchTimer.stop()
-
-        openAnimation.stop()
-
-        closing = true
-        closeAnimation.start()
+        visible = false
     }
 
     // toggle launcher
     function toggle(): void {
-        if (visible && !closing)
+        if (visible)
             close()
         else
             open()
@@ -311,44 +252,26 @@ PanelWindow {
         }
     }
 
-    // launcher container
+    // centered launcher container
     Item {
         id: launcherContainer
 
-        anchors {
-            horizontalCenter: parent.horizontalCenter
-            bottom: parent.bottom
-            bottomMargin: root.panelBottomMargin
-        }
+        anchors.centerIn: parent
 
         width: Math.min(root.launcherWidth, parent.width - 48)
         height: launcherCard.height
-
-        opacity: root.visualOpacity
-
-        transform: Translate {
-            y: root.visualOffset
-        }
-
-        // animate width changes
-        Behavior on width {
-            NumberAnimation {
-                duration: 220
-                easing.type: Easing.OutCubic
-            }
-        }
 
         // launcher panel
         Rectangle {
             id: launcherCard
 
             width: parent.width
-            height: contentColumn.implicitHeight + 28
+            height: contentColumn.implicitHeight + 32
 
-            radius: 0
-            topRightRadius: cardRadius
-            topLeftRadius: cardRadius
+            radius: root.cardRadius
             color: Theme.colors.color0
+            border.width: 1
+            border.color: Theme.colors.color13
 
             clip: true
 
@@ -372,10 +295,24 @@ PanelWindow {
 
                 anchors {
                     fill: parent
-                    margins: 14
+                    margins: 16
                 }
 
-                spacing: 10
+                spacing: 12
+
+                // search field
+                SearchField {
+                    id: searchField
+
+                    width: parent.width
+                    height: 36
+
+                    onTextChanged: root.scheduleResultsRefresh()
+
+                    onKeyPressed: function(event) {
+                        root.handleKey(event)
+                    }
+                }
 
                 // application list
                 Column {
@@ -457,20 +394,6 @@ PanelWindow {
                                 font.weight: Font.Medium
                             }
                         }
-                    }
-                }
-
-                // search field
-                SearchField {
-                    id: searchField
-
-                    width: parent.width
-                    height: 36
-
-                    onTextChanged: root.scheduleResultsRefresh()
-
-                    onKeyPressed: function(event) {
-                        root.handleKey(event)
                     }
                 }
             }

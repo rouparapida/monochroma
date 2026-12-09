@@ -1,3 +1,4 @@
+
 import Quickshell
 import Quickshell.Wayland
 import QtQuick
@@ -9,11 +10,14 @@ PanelWindow {
     id: root
 
     property var historyModel
+
     signal closeRequested()
 
-    property real panelOffsetX: 0
-    property bool closing: false
-    property bool initialized: false
+    // panel settings
+    property int panelWidth: 390
+    property int panelMaxHeight: 800
+    property int panelMargin: 16
+    property int rightMargin: 4
 
     anchors {
         top: true
@@ -32,122 +36,48 @@ PanelWindow {
     color: "transparent"
     WlrLayershell.layer: WlrLayer.Overlay
 
-    // opening animation
-    ParallelAnimation {
-        id: openAnimation
-
-        NumberAnimation {
-            target: root
-            property: "panelOffsetX"
-            to: 0
-            duration: 280
-            easing.type: Easing.OutCubic
-        }
-
-        NumberAnimation {
-            target: centerBackground
-            property: "opacity"
-            to: 1
-            duration: 200
-            easing.type: Easing.OutCubic
-        }
-    }
-
-    // closing animation 
-    NumberAnimation {
-        id: closeAnimation
-
-        target: centerBackground
-        property: "opacity"
-        to: 0
-        duration: 180
-        easing.type: Easing.InCubic
-
-        onStopped: {
-            if (root.closing) {
-                root.closing = false
-                root.closeRequested()
-            }
-        }
-    }
-
-    // open panel
-    function openPanel(): void {
-        closing = false
-
-        closeAnimation.stop()
-        openAnimation.stop()
-
-        panelOffsetX = centerBackground.width + 24
-        centerBackground.opacity = 0
-
-        openAnimation.start()
-    }
-
-    // close panel
-    function requestClose(): void {
-        if (!visible || closing)
-            return
-
-        openAnimation.stop()
-
-        closing = true
-        closeAnimation.start()
-    }
-
-    // handle visibility changes
-    onVisibleChanged: {
-        if (initialized && visible)
-            openPanel()
-    }
-
-    Component.onCompleted: {
-        initialized = true
-
-        if (visible)
-            openPanel()
-    }
-
-    // outside click detection
+    // background
     Item {
         anchors.fill: parent
 
         MouseArea {
             anchors.fill: parent
-            onClicked: root.requestClose()
+            onClicked: root.closeRequested()
         }
 
-        // notification center panel
+        // notification center
         Rectangle {
-            id: centerBackground
+            id: panel
 
             anchors {
                 right: parent.right
                 verticalCenter: parent.verticalCenter
-                rightMargin: 0
+                rightMargin: root.rightMargin
             }
 
-            width: 390
-            height: Math.min(parent.height - 32, 800)
+            width: root.panelWidth
+            height: Math.max(
+                1,
+                Math.min(
+                    root.panelMaxHeight,
+                    parent.height - root.panelMargin * 2
+                )
+            )
 
-            radius: 0
-            topLeftRadius: 16
-            bottomLeftRadius: 16
+            radius: 16
 
             color: Theme.colors.color0
 
-            // slide animation
-            transform: Translate {
-                x: root.panelOffsetX
-            }
+            border.width: 1
+            border.color: Theme.colors.color13
 
-            // prevent clicks inside the panel from closing it
+            // keep clicks inside the panel
             MouseArea {
                 anchors.fill: parent
                 onClicked: mouse.accepted = true
             }
 
-            // panel layout
+            // main content
             ColumnLayout {
                 anchors {
                     fill: parent
@@ -161,30 +91,33 @@ PanelWindow {
                     Layout.fillWidth: true
                     spacing: 12
 
-                    // notification icon
                     Rectangle {
                         Layout.preferredWidth: 42
                         Layout.preferredHeight: 42
-                        radius: 14
+
+                        radius: 12
                         color: Theme.colors.color3
 
                         Text {
                             anchors.centerIn: parent
+
                             text: "󰂚"
                             color: Theme.colors.color11
+
                             font.family: Theme.fonts.nerdFont
                             font.pixelSize: 22
                         }
                     }
 
-                    // title and count
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 3
 
                         Text {
                             text: "Notifications"
+
                             color: Theme.colors.color1
+
                             font.family: Theme.fonts.font
                             font.pixelSize: 17
                             font.weight: Font.DemiBold
@@ -196,21 +129,24 @@ PanelWindow {
                                   : "0 notifications"
 
                             color: Theme.colors.color9
+
                             font.family: Theme.fonts.font
                             font.pixelSize: 11
                         }
                     }
                 }
 
-                // section label
+                // section header
                 RowLayout {
                     Layout.fillWidth: true
 
                     Text {
                         text: "RECENT"
+
                         color: Theme.colors.color9
+
                         font.family: Theme.fonts.font
-                        font.pixelSize: 12
+                        font.pixelSize: 11
                         font.weight: Font.DemiBold
                         font.letterSpacing: 1
                     }
@@ -219,19 +155,31 @@ PanelWindow {
                         Layout.fillWidth: true
                     }
 
-                    Text {
+                    // clear history
+                    Item {
                         visible: root.historyModel
                                  && root.historyModel.count > 0
 
-                        text: "Clear all"
+                        implicitWidth: clearText.implicitWidth
+                        implicitHeight: clearText.implicitHeight
 
-                        color: Theme.colors.color10
-                        font.family: Theme.fonts.font
-                        font.pixelSize: 12
-                        font.weight: Font.Medium
+                        Text {
+                            id: clearText
+
+                            anchors.centerIn: parent
+
+                            text: "Clear all"
+
+                            color: Theme.colors.color10
+
+                            font.family: Theme.fonts.font
+                            font.pixelSize: 11
+                            font.weight: Font.Medium
+                        }
 
                         MouseArea {
                             anchors.fill: parent
+
                             cursorShape: Qt.PointingHandCursor
 
                             onClicked: {
@@ -255,18 +203,21 @@ PanelWindow {
                         visible: !root.historyModel
                                  || root.historyModel.count === 0
 
-                        // empty icon
                         Rectangle {
                             anchors.horizontalCenter: parent.horizontalCenter
+
                             width: 64
                             height: 64
+
                             radius: 16
                             color: Theme.colors.color3
 
                             Text {
                                 anchors.centerIn: parent
+
                                 text: "󰂜"
                                 color: Theme.colors.color8
+
                                 font.family: Theme.fonts.nerdFont
                                 font.pixelSize: 30
                             }
@@ -274,25 +225,32 @@ PanelWindow {
 
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
+
                             text: "You're all caught up"
+
                             color: Theme.colors.color11
+
                             font.family: Theme.fonts.font
-                            font.pixelSize: 16
+                            font.pixelSize: 15
                             font.weight: Font.Medium
                         }
 
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
+
                             text: "New notifications will appear here"
+
                             color: Theme.colors.color9
+
                             font.family: Theme.fonts.font
-                            font.pixelSize: 12
+                            font.pixelSize: 11
                         }
                     }
 
                     // notification history
                     ListView {
                         id: historyList
+
                         anchors.fill: parent
 
                         visible: root.historyModel
@@ -300,6 +258,7 @@ PanelWindow {
 
                         clip: true
                         spacing: 8
+
                         model: root.historyModel
                         boundsBehavior: Flickable.StopAtBounds
 
@@ -324,21 +283,27 @@ PanelWindow {
                             required property string body
                             required property string appName
                             required property string time
-                            required property int index
 
                             width: historyList.width
-                            height: 90
+
+                            implicitHeight: cardContent.implicitHeight + 20
+                            height: implicitHeight
+
                             radius: 10
                             color: Theme.colors.color2
 
-                            // notification content
+                            // card content
                             ColumnLayout {
+                                id: cardContent
+
                                 anchors {
-                                    fill: parent
+                                    top: parent.top
+                                    left: parent.left
+                                    right: parent.right
+
+                                    topMargin: 10
                                     leftMargin: 12
                                     rightMargin: 12
-                                    topMargin: 10
-                                    bottomMargin: 10
                                 }
 
                                 spacing: 6
@@ -349,11 +314,12 @@ PanelWindow {
                                     spacing: 6
 
                                     Rectangle {
-                                        width: 5
-                                        height: 5
+                                        Layout.preferredWidth: 5
+                                        Layout.preferredHeight: 5
+                                        Layout.alignment: Qt.AlignVCenter
+
                                         radius: 3
                                         color: Theme.colors.color10
-                                        Layout.alignment: Qt.AlignVCenter
                                     }
 
                                     Text {
@@ -364,15 +330,20 @@ PanelWindow {
                                               : "Unknown application"
 
                                         color: Theme.colors.color9
+
                                         font.family: Theme.fonts.font
                                         font.pixelSize: 11
                                         font.weight: Font.Medium
+
+                                        maximumLineCount: 1
                                         elide: Text.ElideRight
                                     }
 
                                     Text {
                                         text: historyCard.time
+
                                         color: Theme.colors.color8
+
                                         font.family: Theme.fonts.font
                                         font.pixelSize: 11
                                     }
@@ -381,11 +352,16 @@ PanelWindow {
                                 // notification summary
                                 Text {
                                     Layout.fillWidth: true
+
                                     text: historyCard.summary
+
+                                    textFormat: Text.PlainText
                                     color: Theme.colors.color12
+
                                     font.family: Theme.fonts.font
                                     font.pixelSize: 12
                                     font.weight: Font.DemiBold
+
                                     maximumLineCount: 2
                                     wrapMode: Text.Wrap
                                     elide: Text.ElideRight
@@ -394,11 +370,16 @@ PanelWindow {
                                 // notification body
                                 Text {
                                     Layout.fillWidth: true
+
                                     text: historyCard.body
                                     visible: text !== ""
+
+                                    textFormat: Text.PlainText
                                     color: Theme.colors.color10
+
                                     font.family: Theme.fonts.font
                                     font.pixelSize: 11
+
                                     maximumLineCount: 2
                                     wrapMode: Text.Wrap
                                     elide: Text.ElideRight
@@ -408,15 +389,18 @@ PanelWindow {
                             // hover effect
                             Rectangle {
                                 anchors.fill: parent
+
                                 radius: parent.radius
                                 color: Theme.colors.color4
+
                                 opacity: cardMouse.containsMouse ? 0.25 : 0
 
                                 MouseArea {
                                     id: cardMouse
+
                                     anchors.fill: parent
                                     acceptedButtons: Qt.NoButton
-                                    cursorShape: Qt.PointingHandCursor
+                                    hoverEnabled: true
                                 }
 
                                 Behavior on opacity {
