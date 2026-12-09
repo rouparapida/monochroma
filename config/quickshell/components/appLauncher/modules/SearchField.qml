@@ -17,7 +17,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 6
-        color: Theme.colors.color2
+        color: Theme.colors.color3
     }
 
     // search icon
