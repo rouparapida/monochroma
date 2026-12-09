@@ -20,7 +20,7 @@ Item {
         Network {}
         Volume {}
         Brightness {}
-        Notes {}
+        Notifications {}
         Battery {}
     }
 }

@@ -53,7 +53,7 @@ PanelWindow {
 
             Capsule {Clock {}}
 
-            Capsule {Notifications{}}
+            Capsule {Notes{}}
 
         }
 
