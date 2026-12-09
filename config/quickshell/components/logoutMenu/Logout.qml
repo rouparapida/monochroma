@@ -119,6 +119,9 @@ PanelWindow {
 
                 radius: 16
                 color: Theme.colors.color0
+                
+                border.width: 1
+                border.color: Theme.colors.color13
 
                 // prevent outside click
                 MouseArea {
