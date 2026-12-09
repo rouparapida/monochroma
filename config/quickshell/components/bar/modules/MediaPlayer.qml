@@ -69,7 +69,11 @@ Item {
 
         onClicked: {
             Quickshell.execDetached([
-                "kitty", // media player popup
+                "qs",
+                "ipc",
+                "call",
+                "mediaPlayer",
+                "toggle"
             ])
         }
     }

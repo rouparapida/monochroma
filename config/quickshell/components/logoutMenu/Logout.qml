@@ -146,11 +146,11 @@ PanelWindow {
                             Layout.preferredWidth: root.buttonSize
                             Layout.preferredHeight: root.buttonSize
 
-                            radius: 12
+                            radius: 10
 
                             color: ma.containsMouse
-                                ? Theme.colors.color4
-                                : Theme.colors.color3
+                                ? Theme.colors.color3
+                                : Theme.colors.color2
 
                             Behavior on color {
                                 ColorAnimation {

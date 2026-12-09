@@ -1,5 +1,5 @@
 const colors = {
-    color0: "#d9000000",
+    color0: "#000000",
     color1: "#FFFFFF",
     color2: "#151515",
     color3: "#1D1D1D",

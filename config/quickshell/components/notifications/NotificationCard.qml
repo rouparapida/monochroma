@@ -9,13 +9,29 @@ Rectangle {
 
     property var notification
 
-    implicitHeight: 85
-    height: 85
+    implicitHeight: 92
+    height: 92
 
     radius: 12
-    color: Theme.colors.color0
+
+    color: cardMouse.containsMouse
+           ? Theme.colors.color2
+           : Theme.colors.color0
+
     border.width: 1
     border.color: Theme.colors.color13
+
+    Behavior on color {
+        ColorAnimation {
+            duration: 150
+        }
+    }
+
+    Behavior on border.color {
+        ColorAnimation {
+            duration: 150
+        }
+    }
 
     // notification timeout
     function updateTimeout() {
@@ -46,10 +62,10 @@ Rectangle {
     RowLayout {
         anchors.fill: parent
 
-        anchors.leftMargin: 14
-        anchors.rightMargin: 14
-        anchors.topMargin: 10
-        anchors.bottomMargin: 10
+        anchors.leftMargin: 12
+        anchors.rightMargin: 12
+        anchors.topMargin: 8
+        anchors.bottomMargin: 8
 
         spacing: 10
 
@@ -77,7 +93,32 @@ Rectangle {
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignVCenter
 
-            spacing: 3
+            spacing: 2
+
+            // application name
+            Text {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 14
+
+                text: root.notification
+                      ? root.notification.appName || ""
+                      : ""
+
+                visible: text !== ""
+
+                textFormat: Text.PlainText
+                color: Theme.colors.color8
+
+                font.family: Theme.fonts.font
+                font.pixelSize: 10
+                font.weight: Font.Medium
+
+                verticalAlignment: Text.AlignVCenter
+
+                maximumLineCount: 1
+                wrapMode: Text.NoWrap
+                elide: Text.ElideRight
+            }
 
             // summary
             Text {
@@ -96,6 +137,7 @@ Rectangle {
                 font.weight: Font.DemiBold
 
                 verticalAlignment: Text.AlignVCenter
+
                 maximumLineCount: 1
                 wrapMode: Text.NoWrap
                 elide: Text.ElideRight
@@ -104,7 +146,7 @@ Rectangle {
             // body
             Text {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 32
+                Layout.preferredHeight: 30
 
                 text: root.notification
                       ? root.notification.body || ""
@@ -116,9 +158,10 @@ Rectangle {
                 color: Theme.colors.color12
 
                 font.family: Theme.fonts.font
-                font.pixelSize: 13
+                font.pixelSize: 12
 
                 verticalAlignment: Text.AlignVCenter
+
                 maximumLineCount: 2
                 wrapMode: Text.Wrap
                 elide: Text.ElideRight
@@ -126,10 +169,13 @@ Rectangle {
         }
     }
 
-    // dismiss notification
+    // dismiss and hover
     MouseArea {
+        id: cardMouse
+
         anchors.fill: parent
 
+        hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
 
         onClicked: {

@@ -69,14 +69,8 @@ Example:
 | SUPER + Space | Open application launcher |
 | SUPER + L | Lock screen |
 | SUPER + P | Power menu |
-| SUPER + SHIFT + W | Wallpaper selector |
 | SUPER + SHIFT + S | Screenshot (region) |
 | Print Screen | Screenshot (full screen) |
-| F1 | Toggle mute |
-| F2 | Increase volume by 5% |
-| F3 | Decrease volume by 5% |
-| F4 | Increase brightness by 5% |
-| F5 | Decrease brightness by 5% |
 
 ---
 

@@ -17,7 +17,7 @@ PanelWindow {
     property int panelWidth: 390
     property int panelMaxHeight: 800
     property int panelMargin: 16
-    property int rightMargin: 4
+    property int rightMargin: 10
 
     anchors {
         top: true
@@ -96,7 +96,7 @@ PanelWindow {
                         Layout.preferredHeight: 42
 
                         radius: 12
-                        color: Theme.colors.color3
+                        color: Theme.colors.color2
 
                         Text {
                             anchors.centerIn: parent
@@ -156,16 +156,27 @@ PanelWindow {
                     }
 
                     // clear history
-                    Item {
+                    Rectangle {
+                        id: clearButton
+
                         visible: root.historyModel
                                  && root.historyModel.count > 0
 
-                        implicitWidth: clearText.implicitWidth
-                        implicitHeight: clearText.implicitHeight
+                        width: 72
+                        height: 26
+                        radius: height / 2
+
+                        color: clearMouse.containsMouse
+                               ? Theme.colors.color4
+                               : Theme.colors.color2
+
+                        Behavior on color {
+                            ColorAnimation {
+                                duration: 140
+                            }
+                        }
 
                         Text {
-                            id: clearText
-
                             anchors.centerIn: parent
 
                             text: "Clear all"
@@ -178,8 +189,10 @@ PanelWindow {
                         }
 
                         MouseArea {
-                            anchors.fill: parent
+                            id: clearMouse
 
+                            anchors.fill: parent
+                            hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
 
                             onClicked: {
@@ -210,7 +223,7 @@ PanelWindow {
                             height: 64
 
                             radius: 16
-                            color: Theme.colors.color3
+                            color: Theme.colors.color2
 
                             Text {
                                 anchors.centerIn: parent

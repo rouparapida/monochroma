@@ -387,7 +387,7 @@ PanelWindow {
                                 anchors.horizontalCenter: parent.horizontalCenter
 
                                 text: "No applications found"
-                                color: Theme.colors.color1
+                                color: Theme.colors.color6
 
                                 font.family: Theme.fonts.font
                                 font.pixelSize: 12
