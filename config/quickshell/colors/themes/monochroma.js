@@ -13,7 +13,7 @@ const colors = {
     color11: "#D8D8D8",
     color12: "#EAEAEA",
     color13: "#14ffffff", // its blue because js has a different type of hex format
-    color14: "transparent",
+    color14: "#4d000000",
 }
 
 const fonts = {

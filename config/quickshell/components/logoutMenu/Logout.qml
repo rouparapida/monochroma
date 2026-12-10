@@ -42,7 +42,7 @@ PanelWindow {
     }
 
     visible: active
-    color: "transparent"
+    color: Theme.colors.color14
     exclusionMode: ExclusionMode.Ignore
 
     WlrLayershell.layer: WlrLayer.Overlay
