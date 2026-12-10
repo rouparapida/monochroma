@@ -7,13 +7,15 @@ import qs.components.bar
 import qs.components.notifications
 import qs.components.logoutMenu
 import qs.components.appLauncher
-import qs.components.quickNotes
+import qs.components.notes
+import qs.components.mediaPlayer
 
 ShellRoot {
     Bar {}
     Notifications {}
     AppLauncher {}
-    QuickNotes {}
+    Notes {}
+    Player {}
 
     Logout {
         id: logout
