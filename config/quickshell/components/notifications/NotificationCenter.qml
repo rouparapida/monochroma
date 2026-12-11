@@ -15,7 +15,7 @@ PanelWindow {
 
     // panel settings
     property int panelWidth: 390
-    property int panelMaxHeight: 800
+    property int panelMaxHeight: 900
     property int panelMargin: 16
     property int rightMargin: 10
 
@@ -50,8 +50,10 @@ PanelWindow {
             id: panel
 
             anchors {
+                top: parent.top
                 right: parent.right
-                verticalCenter: parent.verticalCenter
+            
+                topMargin: 10
                 rightMargin: root.rightMargin
             }
 
