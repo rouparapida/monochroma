@@ -1,9 +1,9 @@
 -- window look
 hl.config({
     general = {
-        gaps_in = 4,
+        gaps_in = 2,
         gaps_out = 8,
-        border_size = 2,
+        border_size = 1,
 
         col = {
             active_border = "rgba(ffffff14)",
@@ -16,21 +16,21 @@ hl.config({
     },
 
     decoration = {
-        rounding = 8,
+        rounding = 12,
         rounding_power = 2,
 
         active_opacity = 1.0,
         inactive_opacity = 1.0,
 
         shadow = {
-            enabled = false,
+            enabled = true,
             range = 14,
             render_power = 3,
             color = 0x44000000,
         },
 
         blur = {
-            enabled = true,
+            enabled = false,
             size = 5,
             passes = 2,
         },
