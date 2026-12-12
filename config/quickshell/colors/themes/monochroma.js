@@ -1,5 +1,5 @@
 const colors = {
-    color0: "#000000",
+    color0: "#0A0A0A",
     color1: "#FFFFFF",
     color2: "#151515",
     color3: "#1D1D1D",
@@ -13,7 +13,7 @@ const colors = {
     color11: "#D8D8D8",
     color12: "#EAEAEA",
     color13: "#14ffffff", // its blue because js has a different type of hex format
-    color14: "#4d000000",
+    color14: "#65000000",
 }
 
 const fonts = {
