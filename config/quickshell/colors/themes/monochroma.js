@@ -1,6 +1,6 @@
 const colors = {
-    color0: "#0A0A0A",
-    color1: "#FFFFFF",
+    color0: "#000000",
+    color1: "#EAEAEA",
     color2: "#151515",
     color3: "#1D1D1D",
     color4: "#242424",
@@ -11,7 +11,7 @@ const colors = {
     color9: "#A0A0A0",
     color10: "#C4C4C4",
     color11: "#D8D8D8",
-    color12: "#EAEAEA",
+    color12: "#f0f0f0",
     color13: "#14ffffff", // its blue because js has a different type of hex format
     color14: "#65000000",
 }
