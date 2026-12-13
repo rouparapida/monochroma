@@ -12,7 +12,7 @@ const colors = {
     color10: "#C4C4C4",
     color11: "#D8D8D8",
     color12: "#f0f0f0",
-    color13: "#14ffffff", // its blue because js has a different type of hex format
+    color13: "#20ffffff", // its blue because js has a different type of hex format
     color14: "#65000000",
 }
 

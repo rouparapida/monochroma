@@ -6,8 +6,8 @@ hl.config({
         border_size = 1,
 
         col = {
-            active_border = "rgba(ffffff14)",
-            inactive_border = "rgba(ffffff00)",
+            active_border = "rgba(ffffff20)",
+            inactive_border = "rgba(ffffff14)",
         },
 
         resize_on_border = false,
