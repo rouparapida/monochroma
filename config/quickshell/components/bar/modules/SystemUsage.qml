@@ -103,7 +103,7 @@ Rectangle {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
 
-                text: "󰍛"
+                text: ""
 
                 color: Theme.colors.color1
                 font.family: Theme.fonts.nerdFont

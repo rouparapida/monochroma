@@ -25,7 +25,7 @@ Item {
 
         onClicked: {
             Quickshell.execDetached([
-                "kitty", // brightness sliders popup
+                "kitty", // toggle night light
             ])
         }
     }

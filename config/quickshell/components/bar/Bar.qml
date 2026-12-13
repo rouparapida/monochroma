@@ -126,6 +126,8 @@ Variants {
 
                 Capsule {Search {}}
                 Capsule {Workspaces {}}
+                Capsule {Player {}}
+                
             }
 
             // center modules
@@ -135,6 +137,7 @@ Variants {
                 anchors.centerIn: parent
                 spacing: root.moduleSpc
 
+                Capsule {Weather {}}
                 Capsule {Clock {}}
             }
 

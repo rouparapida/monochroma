@@ -27,7 +27,7 @@ Item {
         // current date
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: Qt.formatDateTime(clock.date, "dddd, dd MMM")
+            text: Qt.formatDateTime(clock.date, "dddd, dd MMM yyyy")
             color: Theme.colors.color1
             font.family: Theme.fonts.font
             font.pixelSize: 11
