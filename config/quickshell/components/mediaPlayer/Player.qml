@@ -1,4 +1,3 @@
-
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Io
@@ -12,16 +11,13 @@ PanelWindow {
 
     // panel settings
     property int panelWidth: 320
-    property int panelHeight: 460
+    property int panelHeight: 490
     property int panelLeftMargin: 10
     property int panelTopMargin: 10
-
-    // player state
     property real displayPosition: 0
 
+    // active player selection
     readonly property var players: Mpris.players.values
-
-    // prioritize the currently playing player
     readonly property var player: {
         var availablePlayers = root.players
 
@@ -38,17 +34,17 @@ PanelWindow {
     readonly property bool hasArtwork:
         root.player !== null && root.player.trackArtUrl !== ""
 
-    // calculate progress percentage
-    readonly property real progressRatio:
-        root.player
-        && root.player.positionSupported
-        && root.player.lengthSupported
-        && root.player.length > 0
-        ? Math.max(
-            0,
-            Math.min(1, root.displayPosition / root.player.length)
-        )
-        : 0
+    // normalized playback progress for visual display only
+    readonly property real progressRatio: {
+        if (!root.player
+            || !root.player.positionSupported
+            || !root.player.lengthSupported
+            || root.player.length <= 0) {
+            return 0
+        }
+
+        return Math.max(0, Math.min(1, root.displayPosition / root.player.length))
+    }
 
     visible: false
     color: "transparent"
@@ -68,7 +64,6 @@ PanelWindow {
     }
 
     WlrLayershell.layer: WlrLayer.Overlay
-
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
     // format playback time
@@ -80,37 +75,46 @@ PanelWindow {
         return minutes + ":" + (remaining < 10 ? "0" : "") + remaining
     }
 
-    // update position when player changes
     onPlayerChanged: {
         displayPosition = player && player.positionSupported
             ? player.position
             : 0
     }
 
-    // update playback position
-    Timer {
-        interval: 1000
-        repeat: true
-        running: root.visible && root.player !== null && root.player.isPlaying
-        triggeredOnStart: true
+    onVisibleChanged: {
+        if (visible && player && player.positionSupported)
+            displayPosition = player.position
+    }
+
+    // refresh playback position smoothly while playing
+    FrameAnimation {
+        running: root.visible
+            && root.player !== null
+            && root.player.isPlaying
+            && root.player.positionSupported
+            && root.player.lengthSupported
+            && root.player.length > 0
 
         onTriggered: {
-            if (root.player && root.player.positionSupported) {
+            if (root.player)
                 root.player.positionChanged()
-                root.displayPosition = root.player.position
-            }
         }
     }
 
-    // track updates
+    // player signals
     Connections {
         target: root.player
+        ignoreUnknownSignals: true
 
-        function onPostTrackChanged() {
+        function onPositionChanged() {
             if (root.player && root.player.positionSupported)
                 root.displayPosition = root.player.position
-            else
-                root.displayPosition = 0
+        }
+
+        function onPostTrackChanged() {
+            root.displayPosition = root.player && root.player.positionSupported
+                ? root.player.position
+                : 0
         }
 
         function onPlaybackStateChanged() {
@@ -119,7 +123,7 @@ PanelWindow {
         }
     }
 
-    // ipc
+    // ipc controls
     IpcHandler {
         target: "mediaPlayer"
 
@@ -136,18 +140,15 @@ PanelWindow {
         }
     }
 
-    // background
     Item {
         anchors.fill: parent
 
-        // close when clicking outside
+        // close when clicking outside the panel
         MouseArea {
             anchors.fill: parent
-
             onClicked: root.visible = false
         }
 
-        // player panel
         Rectangle {
             id: panel
 
@@ -158,20 +159,11 @@ PanelWindow {
                 topMargin: root.panelTopMargin
             }
 
-            width: Math.max(
-                1,
-                Math.min(root.panelWidth, parent.width - 32)
-            )
+            width: Math.max(1, Math.min(root.panelWidth, parent.width - 32))
+            height: Math.max(1, Math.min(root.panelHeight, parent.height - 32))
 
-            height: Math.max(
-                1,
-                Math.min(root.panelHeight, parent.height - 32)
-            )
-
-            radius: 16
-
+            radius: 20
             color: Theme.colors.color0
-
             border.width: 1
             border.color: Theme.colors.color13
 
@@ -181,134 +173,124 @@ PanelWindow {
                 onClicked: mouse.accepted = true
             }
 
-            // main content
             ColumnLayout {
-                anchors {
-                    fill: parent
-                    margins: 16
-                }
-
+                anchors.fill: parent
+                anchors.margins: 18
                 spacing: 12
 
                 // header
                 RowLayout {
                     Layout.fillWidth: true
+                    Layout.preferredHeight: 20
                     spacing: 8
 
                     Text {
                         text: "NOW PLAYING"
-
                         color: Theme.colors.color9
-
                         font.family: Theme.fonts.font
-                        font.pixelSize: 11
+                        font.pixelSize: 10
                         font.weight: Font.DemiBold
+                        font.letterSpacing: 1.1
                     }
 
                     Item {
                         Layout.fillWidth: true
                     }
 
-                    Text {
-                        text: root.player
-                            ? root.player.identity
-                            : "No player active"
+                    Rectangle {
+                        Layout.maximumWidth: 126
+                        Layout.preferredHeight: 22
+                        Layout.preferredWidth: playerName.implicitWidth + 16
+                        radius: 11
+                        color: Theme.colors.color3
 
-                        color: Theme.colors.color8
-
-                        font.family: Theme.fonts.font
-                        font.pixelSize: 10
-
-                        elide: Text.ElideRight
+                        Text {
+                            id: playerName
+                            anchors.centerIn: parent
+                            width: Math.min(110, implicitWidth)
+                            text: root.player ? root.player.identity : "NO PLAYER"
+                            color: Theme.colors.color8
+                            font.family: Theme.fonts.font
+                            font.pixelSize: 9
+                            font.weight: Font.Medium
+                            elide: Text.ElideRight
+                        }
                     }
                 }
 
                 // album artwork
-                Rectangle {
+                Item {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 220
+                    Layout.preferredHeight: 212
+                    Layout.minimumHeight: 170
+                    Layout.fillHeight: true
 
-                    radius: 12
-
-                    color: "transparent"
-
-                    clip: true
-
-                    Image {
-                        id: cover
-
-                        anchors.fill: parent
-
-                        source: root.hasArtwork
-                            ? root.player.trackArtUrl
-                            : ""
-
-                        visible: root.hasArtwork && status === Image.Ready
-
-                        asynchronous: true
-                        cache: true
-
-                        fillMode: Image.PreserveAspectCrop
-                    }
-
-                    // artwork fallback
-                    Text {
+                    Rectangle {
+                        width: Math.min(212, parent.width)
+                        height: width
                         anchors.centerIn: parent
+                        radius: 17
+                        color: Theme.colors.color3
+                        border.width: 1
+                        border.color: Theme.colors.color5
+                        clip: true
 
-                        visible: !cover.visible
+                        Image {
+                            id: artwork
+                            anchors.fill: parent
+                            source: root.hasArtwork ? root.player.trackArtUrl : ""
+                            asynchronous: true
+                            cache: true
+                            fillMode: Image.PreserveAspectCrop
+                            visible: status === Image.Ready
+                        }
 
-                        text: ""
-
-                        color: Theme.colors.color7
-
-                        font.family: Theme.fonts.nerdFont
-                        font.pixelSize: 64
+                        Text {
+                            anchors.centerIn: parent
+                            visible: artwork.status !== Image.Ready
+                            text: ""
+                            color: Theme.colors.color7
+                            font.family: Theme.fonts.nerdFont
+                            font.pixelSize: 58
+                        }
                     }
                 }
 
                 // track information
                 ColumnLayout {
                     Layout.fillWidth: true
-                    spacing: 4
+                    spacing: 5
 
                     Text {
                         Layout.fillWidth: true
-
                         text: root.player
                             ? (root.player.trackTitle || "Unknown Title")
                             : "Nothing playing"
-
                         color: Theme.colors.color1
-
                         font.family: Theme.fonts.font
-                        font.pixelSize: 17
+                        font.pixelSize: 19
                         font.weight: Font.DemiBold
-
                         elide: Text.ElideRight
                         maximumLineCount: 1
                     }
 
                     Text {
                         Layout.fillWidth: true
-
                         text: root.player
                             ? (root.player.trackArtist || "Unknown Artist")
-                            : "Nothing"
-
+                            : "No active player"
                         color: Theme.colors.color9
-
                         font.family: Theme.fonts.font
-                        font.pixelSize: 13
-
+                        font.pixelSize: 12
                         elide: Text.ElideRight
                         maximumLineCount: 1
                     }
                 }
 
-                // playback progress
+                // playback progress - visual only
                 ColumnLayout {
                     Layout.fillWidth: true
-                    spacing: 5
+                    spacing: 7
 
                     RowLayout {
                         Layout.fillWidth: true
@@ -317,9 +299,7 @@ PanelWindow {
                             text: root.player && root.player.positionSupported
                                 ? root.formatTime(root.displayPosition)
                                 : "0:00"
-
                             color: Theme.colors.color8
-
                             font.family: Theme.fonts.nerdFont
                             font.pixelSize: 10
                         }
@@ -332,30 +312,33 @@ PanelWindow {
                             text: root.player && root.player.lengthSupported
                                 ? root.formatTime(root.player.length)
                                 : "0:00"
-
                             color: Theme.colors.color8
-
                             font.family: Theme.fonts.nerdFont
                             font.pixelSize: 10
                         }
                     }
 
-                    // visual progress indicator
-                    Rectangle {
+                    // simple progress indicator, with no mouse interaction
+                    Item {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 4
-
-                        radius: 2
-
-                        color: Theme.colors.color4
+                        Layout.preferredHeight: 10
 
                         Rectangle {
-                            width: parent.width * root.progressRatio
-                            height: parent.height
-
+                            id: progressTrack
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.verticalCenter: parent.verticalCenter
+                            height: 4
                             radius: 2
+                            color: Theme.colors.color4
+                            clip: true
 
-                            color: Theme.colors.color10
+                            Rectangle {
+                                width: progressTrack.width * root.progressRatio
+                                height: progressTrack.height
+                                radius: progressTrack.radius
+                                color: Theme.colors.color10
+                            }
                         }
                     }
                 }
@@ -363,104 +346,103 @@ PanelWindow {
                 // playback controls
                 RowLayout {
                     Layout.fillWidth: true
+                    Layout.preferredHeight: 50
                     Layout.topMargin: 2
-
-                    spacing: 28
+                    spacing: 18
 
                     Item {
                         Layout.fillWidth: true
                     }
 
-                    // previous
-                    Item {
-                        Layout.preferredWidth: 36
-                        Layout.preferredHeight: 42
+                    // previous track
+                    Rectangle {
+                        Layout.preferredWidth: 40
+                        Layout.preferredHeight: 40
+                        radius: 20
+                        color: previousArea.containsMouse
+                            ? Theme.colors.color3
+                            : "transparent"
+                        Behavior on color {
+                            ColorAnimation { duration: 140 }
+                        }
+                        opacity: root.player && root.player.canGoPrevious ? 1 : 0.35
 
                         Text {
                             anchors.centerIn: parent
-
                             text: "󰒮"
-
-                            color: root.player && root.player.canGoPrevious
-                                ? Theme.colors.color10
-                                : Theme.colors.color6
-
+                            color: Theme.colors.color10
                             font.family: Theme.fonts.nerdFont
-                            font.pixelSize: 22
+                            font.pixelSize: 19
                         }
 
                         MouseArea {
+                            id: previousArea
                             anchors.fill: parent
-
-                            enabled: root.player !== null
-                                && root.player.canGoPrevious
-
-                            cursorShape: Qt.PointingHandCursor
-
+                            enabled: root.player !== null && root.player.canGoPrevious
+                            hoverEnabled: true
+                            cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
                             onClicked: root.player.previous()
                         }
                     }
 
                     // play / pause
                     Rectangle {
-                        Layout.preferredWidth: 48
-                        Layout.preferredHeight: 44
-
-                        radius: 12
-
-                        color: Theme.colors.color3
+                        Layout.preferredWidth: 50
+                        Layout.preferredHeight: 50
+                        radius: 25
+                        color: playArea.containsMouse
+                            ? Theme.colors.color11
+                            : Theme.colors.color10
+                        Behavior on color {
+                            ColorAnimation { duration: 140 }
+                        }
+                        opacity: root.player && root.player.canTogglePlaying ? 1 : 0.45
 
                         Text {
                             anchors.centerIn: parent
-
-                            text: root.player && root.player.isPlaying
-                                ? "󰏤"
-                                : "󰐊"
-
-                            color: Theme.colors.color1
-
-                            font.family: Theme.fonts.nerdFont
-                            font.pixelSize: 23
-                        }
-
-                        MouseArea {
-                            anchors.fill: parent
-
-                            enabled: root.player !== null
-                                && root.player.canTogglePlaying
-
-                            cursorShape: Qt.PointingHandCursor
-
-                            onClicked: root.player.togglePlaying()
-                        }
-                    }
-
-                    // next
-                    Item {
-                        Layout.preferredWidth: 36
-                        Layout.preferredHeight: 42
-
-                        Text {
-                            anchors.centerIn: parent
-
-                            text: "󰒭"
-
-                            color: root.player && root.player.canGoNext
-                                ? Theme.colors.color10
-                                : Theme.colors.color6
-
+                            text: root.player && root.player.isPlaying ? "󰏤" : "󰐊"
+                            color: Theme.colors.color0
                             font.family: Theme.fonts.nerdFont
                             font.pixelSize: 22
                         }
 
                         MouseArea {
+                            id: playArea
                             anchors.fill: parent
+                            enabled: root.player !== null && root.player.canTogglePlaying
+                            hoverEnabled: true
+                            cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+                            onClicked: root.player.togglePlaying()
+                        }
+                    }
 
-                            enabled: root.player !== null
-                                && root.player.canGoNext
+                    // next track
+                    Rectangle {
+                        Layout.preferredWidth: 40
+                        Layout.preferredHeight: 40
+                        radius: 20
+                        color: nextArea.containsMouse
+                            ? Theme.colors.color3
+                            : "transparent"
+                        Behavior on color {
+                            ColorAnimation { duration: 140 }
+                        }
+                        opacity: root.player && root.player.canGoNext ? 1 : 0.35
 
-                            cursorShape: Qt.PointingHandCursor
+                        Text {
+                            anchors.centerIn: parent
+                            text: "󰒭"
+                            color: Theme.colors.color10
+                            font.family: Theme.fonts.nerdFont
+                            font.pixelSize: 19
+                        }
 
+                        MouseArea {
+                            id: nextArea
+                            anchors.fill: parent
+                            enabled: root.player !== null && root.player.canGoNext
+                            hoverEnabled: true
+                            cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
                             onClicked: root.player.next()
                         }
                     }
