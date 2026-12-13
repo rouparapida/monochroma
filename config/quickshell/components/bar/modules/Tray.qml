@@ -69,7 +69,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
 
             text: "No trays found"
-            color: Theme.colors.color7
+            color: Theme.colors.color9
             font.pixelSize: 11
             font.weight: Font.Medium
             font.family: Theme.fonts.font

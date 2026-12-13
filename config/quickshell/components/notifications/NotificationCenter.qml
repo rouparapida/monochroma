@@ -95,13 +95,13 @@ PanelWindow {
                         Layout.preferredHeight: 42
 
                         radius: 12
-                        color: Theme.colors.color2
+                        color: Theme.colors.color4
 
                         Text {
                             anchors.centerIn: parent
 
                             text: "󰂚"
-                            color: Theme.colors.color11
+                            color: Theme.colors.color1
 
                             font.family: Theme.fonts.nerdFont
                             font.pixelSize: 22
@@ -166,8 +166,8 @@ PanelWindow {
                         radius: height / 2
 
                         color: clearMouse.containsMouse
-                               ? Theme.colors.color4
-                               : Theme.colors.color2
+                               ? Theme.colors.color6
+                               : Theme.colors.color4
 
                         Behavior on color {
                             ColorAnimation {
@@ -180,7 +180,9 @@ PanelWindow {
 
                             text: "Clear all"
 
-                            color: Theme.colors.color10
+                            color: clearMouse.containsMouse
+                                ? Theme.colors.color1
+                                : Theme.colors.color11
 
                             font.family: Theme.fonts.font
                             font.pixelSize: 11
@@ -228,7 +230,7 @@ PanelWindow {
                                 anchors.centerIn: parent
 
                                 text: "󰂜"
-                                color: Theme.colors.color8
+                                color: Theme.colors.color11
 
                                 font.family: Theme.fonts.nerdFont
                                 font.pixelSize: 30
@@ -395,30 +397,6 @@ PanelWindow {
                                     maximumLineCount: 2
                                     wrapMode: Text.Wrap
                                     elide: Text.ElideRight
-                                }
-                            }
-
-                            // hover effect
-                            Rectangle {
-                                anchors.fill: parent
-
-                                radius: parent.radius
-                                color: Theme.colors.color4
-
-                                opacity: cardMouse.containsMouse ? 0.25 : 0
-
-                                MouseArea {
-                                    id: cardMouse
-
-                                    anchors.fill: parent
-                                    acceptedButtons: Qt.NoButton
-                                    hoverEnabled: true
-                                }
-
-                                Behavior on opacity {
-                                    NumberAnimation {
-                                        duration: 140
-                                    }
                                 }
                             }
                         }

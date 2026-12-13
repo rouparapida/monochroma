@@ -149,8 +149,8 @@ PanelWindow {
                             radius: 14
 
                             color: ma.containsMouse
-                                ? Theme.colors.color3
-                                : Theme.colors.color2
+                                ? Theme.colors.color4
+                                : Theme.colors.color3
 
                             Behavior on color {
                                 ColorAnimation {

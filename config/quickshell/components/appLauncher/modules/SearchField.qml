@@ -31,7 +31,7 @@ Item {
         }
 
         text: ""
-        color: Theme.colors.color8
+        color: Theme.colors.color9
         font.family: Theme.fonts.nerdFont
         font.pixelSize: 16
     }
@@ -54,7 +54,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text.length === 0
             text: "Search applications..."
-            color: Theme.colors.color8
+            color: Theme.colors.color9
             font.family: Theme.fonts.font
             font.pixelSize: 13
         }

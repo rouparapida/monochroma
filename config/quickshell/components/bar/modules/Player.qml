@@ -32,10 +32,17 @@ Item {
             text: ""
             color: root.activePlayer
                 ? Theme.colors.color1
-                : Theme.colors.color7
+                : Theme.colors.color9
             font.pixelSize: 11
             font.family: Theme.fonts.nerdFont
             verticalAlignment: Text.AlignVCenter
+
+            Behavior on color {
+                ColorAnimation {
+                    duration: 150
+                    easing.type: Easing.OutCubic
+                }
+            }
         }
 
         // current track title
@@ -52,13 +59,20 @@ Item {
 
             color: root.activePlayer
                 ? Theme.colors.color1
-                : Theme.colors.color7
+                : Theme.colors.color9
 
             font.family: Theme.fonts.font
             font.pixelSize: 11
             font.weight: Font.Medium
 
             elide: Text.ElideRight
+
+            Behavior on color {
+                ColorAnimation {
+                    duration: 150
+                    easing.type: Easing.OutCubic
+                }
+            }
         }
     }
 

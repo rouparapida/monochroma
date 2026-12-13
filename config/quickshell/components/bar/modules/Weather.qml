@@ -5,7 +5,7 @@ Item {
     id: root
 
     // configuration
-    property string city: "Unknown"
+    property string city: "Curitiba"
     property int refreshInterval: 1800000
     property int maxCityWidth: 90
 
@@ -167,6 +167,13 @@ Item {
 
             font.family: Theme.fonts.nerdFont
             font.pixelSize: 12
+
+            Behavior on color {
+                ColorAnimation {
+                    duration: 150
+                    easing.type: Easing.OutCubic
+                }
+            }
         }
 
         Text {
@@ -178,19 +185,33 @@ Item {
             font.family: Theme.fonts.font
             font.pixelSize: 11
             font.weight: Font.DemiBold
+
+            Behavior on color {
+                ColorAnimation {
+                    duration: 150
+                    easing.type: Easing.OutCubic
+                }
+            }
         }
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
 
             text: root.city
-            color: Theme.colors.color9
+            color: Theme.colors.color11
 
             font.family: Theme.fonts.font
             font.pixelSize: 11
 
             width: Math.min(implicitWidth, root.maxCityWidth)
             elide: Text.ElideRight
+
+            Behavior on color {
+                ColorAnimation {
+                    duration: 150
+                    easing.type: Easing.OutCubic
+                }
+            }
         }
     }
 }
