@@ -6,23 +6,27 @@ Rectangle {
 
     default property alias content: container.data
 
-    property int capsuleHeight: 26
-    property int capsuleRadius: height / 2
-    property int horizontalPadding: 14
+    property int capsuleHeight: 22
+    property int capsuleRadius: capsuleHeight / 2
+    property int horizontalPadding: 11
 
     implicitWidth: container.implicitWidth + horizontalPadding * 2
     implicitHeight: capsuleHeight
 
-    radius: capsuleRadius
-    color: Theme.colors.color0
+    width: implicitWidth
+    height: implicitHeight
 
-    border.width: 1
-    border.color: Theme.colors.color13
+    radius: capsuleRadius
+    color: Theme.colors.color3
 
     Row {
         id: container
 
+        width: implicitWidth
+        height: implicitHeight
+
         anchors.centerIn: parent
+
         spacing: 8
     }
 }

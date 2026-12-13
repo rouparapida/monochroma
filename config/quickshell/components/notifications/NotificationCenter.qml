@@ -14,10 +14,10 @@ PanelWindow {
     signal closeRequested()
 
     // panel settings
-    property int panelWidth: 390
+    property int panelWidth: 400
     property int panelMaxHeight: 900
     property int panelMargin: 16
-    property int rightMargin: 10
+    property int rightMargin: 8
 
     anchors {
         top: true
@@ -53,7 +53,7 @@ PanelWindow {
                 top: parent.top
                 right: parent.right
             
-                topMargin: 10
+                topMargin: 8
                 rightMargin: root.rightMargin
             }
 
@@ -69,9 +69,6 @@ PanelWindow {
             radius: 16
 
             color: Theme.colors.color0
-
-            border.width: 1
-            border.color: Theme.colors.color13
 
             // keep clicks inside the panel
             MouseArea {

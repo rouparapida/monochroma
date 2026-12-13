@@ -70,9 +70,9 @@ Row {
                     return Theme.colors.color1
 
                 if (isOccupied)
-                    return Theme.colors.color8
+                    return Theme.colors.color9
 
-                return Theme.colors.color4
+                return Theme.colors.color5
             }
 
             Behavior on width {

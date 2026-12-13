@@ -18,9 +18,6 @@ Rectangle {
            ? Theme.colors.color2
            : Theme.colors.color0
 
-    border.width: 1
-    border.color: Theme.colors.color13
-
     Behavior on color {
         ColorAnimation {
             duration: 150
@@ -64,8 +61,8 @@ Rectangle {
 
         anchors.leftMargin: 12
         anchors.rightMargin: 12
-        anchors.topMargin: 8
-        anchors.bottomMargin: 8
+        anchors.topMargin: 4
+        anchors.bottomMargin: 4
 
         spacing: 10
 

@@ -1,31 +1,42 @@
+
 import QtQuick
 import Quickshell
 import "../../../colors/currentTheme.js" as Theme
 
-Item {
+Rectangle {
     id: root
 
-    implicitWidth: icon.implicitWidth + 1
+    color: "transparent"
+
+    implicitWidth: icon.implicitWidth + 2
     implicitHeight: icon.implicitHeight
+
+    width: implicitWidth
+    height: implicitHeight
 
     // icon
     Text {
         id: icon
-        
+
         anchors.centerIn: parent
+
         text: ""
+
         color: Theme.colors.color1
         font.family: Theme.fonts.nerdFont
         font.pixelSize: 12
     }
 
+    // invisible clickable area
     MouseArea {
         anchors.fill: parent
+        z: 10
+
         cursorShape: Qt.PointingHandCursor
 
         onClicked: {
             Quickshell.execDetached([
-                "qs", 
+                "qs",
                 "ipc",
                 "call",
                 "appLauncher",

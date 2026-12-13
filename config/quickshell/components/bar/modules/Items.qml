@@ -6,7 +6,7 @@ Item {
 
     default property alias content: iconLayout.data
 
-    property int itemSpacing: 10
+    property int itemSpacing: 8
 
     implicitWidth: iconLayout.implicitWidth
     implicitHeight: 26

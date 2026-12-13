@@ -16,7 +16,7 @@ Item {
     // search field background
     Rectangle {
         anchors.fill: parent
-        radius: 6
+        radius: height / 2
         color: Theme.colors.color2
     }
 

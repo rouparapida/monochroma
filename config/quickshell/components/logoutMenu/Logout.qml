@@ -117,11 +117,8 @@ PanelWindow {
                     + (root.rowCount - 1) * root.buttonSpacing
                     + root.panelPadding * 2
 
-                radius: 16
+                radius: 18
                 color: Theme.colors.color0
-                
-                border.width: 1
-                border.color: Theme.colors.color13
 
                 // prevent outside click
                 MouseArea {
@@ -149,7 +146,7 @@ PanelWindow {
                             Layout.preferredWidth: root.buttonSize
                             Layout.preferredHeight: root.buttonSize
 
-                            radius: 10
+                            radius: 14
 
                             color: ma.containsMouse
                                 ? Theme.colors.color3
@@ -157,20 +154,6 @@ PanelWindow {
 
                             Behavior on color {
                                 ColorAnimation {
-                                    duration: 150
-                                    easing.type: Easing.OutCubic
-                                }
-                            }
-
-                            Behavior on border.color {
-                                ColorAnimation {
-                                    duration: 150
-                                    easing.type: Easing.OutCubic
-                                }
-                            }
-
-                            Behavior on scale {
-                                NumberAnimation {
                                     duration: 150
                                     easing.type: Easing.OutCubic
                                 }
