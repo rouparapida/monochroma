@@ -1,4 +1,3 @@
-
 import Quickshell
 import Quickshell.Wayland
 import QtQuick
@@ -15,9 +14,7 @@ PanelWindow {
 
     // panel settings
     property int panelWidth: 400
-    property int panelMaxHeight: 900
-    property int panelMargin: 16
-    property int rightMargin: 8
+    property int rightMargin: 10
 
     anchors {
         top: true
@@ -27,8 +24,8 @@ PanelWindow {
     }
 
     margins {
-        top: 0
-        bottom: 0
+        top: 10
+        bottom: 10
         left: 0
         right: 0
     }
@@ -51,20 +48,13 @@ PanelWindow {
 
             anchors {
                 top: parent.top
+                bottom: parent.bottom
                 right: parent.right
-            
-                topMargin: 8
+
                 rightMargin: root.rightMargin
             }
 
             width: root.panelWidth
-            height: Math.max(
-                1,
-                Math.min(
-                    root.panelMaxHeight,
-                    parent.height - root.panelMargin * 2
-                )
-            )
 
             radius: 16
 
