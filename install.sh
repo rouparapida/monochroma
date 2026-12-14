@@ -78,7 +78,7 @@ sudo pacman -S --needed --noconfirm \
     fish \
     fastfetch \
     nano \
-    neovim \
+    nano \
     btop \
     unzip \
     unrar \
