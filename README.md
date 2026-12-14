@@ -41,15 +41,6 @@ After the installation finishes, a few manual steps are required for everything 
 - **Configure your monitors:** Define the resolution, refresh rate, scale, and position of each monitor.
   Edit the following file: `~/.config/hypr/modules/monitors.lua`
 
-- **Configure osd keybinds:** By default, the keybinds are set to [F1, F2, F3, F4, F5], but you can change them to your preference.
-Edit the following file: `~/.config/hypr/modules/keybinds.lua`
-Example:
-```bash
-  hl.bind("F1", hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"))
-  hl.bind("F2", hl.dsp.exec_cmd("swayosd-client --output-volume -5"))
-  hl.bind("F3", hl.dsp.exec_cmd("swayosd-client --output-volume +5"))
-```
-
 - **Install GPU drivers:** For the best performance and to avoid visual glitches, make sure the correct video drivers for your hardware are installed.
 
 - **Install CPU microcode:** To improve stability and apply known CPU fixes, make sure the appropriate microcode package for your processor is installed.
