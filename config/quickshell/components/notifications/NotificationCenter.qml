@@ -59,6 +59,8 @@ PanelWindow {
             radius: 16
 
             color: Theme.colors.color0
+            //border.width: 2 
+            //border.color: Theme.colors.color13
 
             // keep clicks inside the panel
             MouseArea {
@@ -333,7 +335,7 @@ PanelWindow {
                                               ? historyCard.appName
                                               : "Unknown application"
 
-                                        color: Theme.colors.color9
+                                        color: Theme.colors.color8
 
                                         font.family: Theme.fonts.font
                                         font.pixelSize: 11
@@ -360,7 +362,7 @@ PanelWindow {
                                     text: historyCard.summary
 
                                     textFormat: Text.PlainText
-                                    color: Theme.colors.color12
+                                    color: Theme.colors.color1
 
                                     font.family: Theme.fonts.font
                                     font.pixelSize: 12
@@ -379,7 +381,7 @@ PanelWindow {
                                     visible: text !== ""
 
                                     textFormat: Text.PlainText
-                                    color: Theme.colors.color10
+                                    color: Theme.colors.color1
 
                                     font.family: Theme.fonts.font
                                     font.pixelSize: 11
