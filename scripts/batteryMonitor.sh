@@ -56,21 +56,22 @@ check_battery() {
 
     # notify when battery is low
     if [[ "$BATTERY_CAPACITY" -le "$LOW_BATTERY" && "$BATTERY_STATUS" == "Discharging" ]]; then
-
+    
         if [[ "$low_notified" == false ]]; then
             if notify-send \
                 --app-name="Battery Manager" \
-                --urgency=low \
+                --urgency=critical \
+                --expire-time=0 \
                 "Battery running low" \
                 "Your battery is at ${BATTERY_CAPACITY}%. Please connect your charger."
             then
                 low_notified=true
-                echo "[Battery Manager] Low battery notification sent."
+                echo "[Battery Manager] Critical battery notification sent."
             else
                 echo "[Battery Manager] Failed to send notification."
             fi
         fi
-
+    
     # reset notification when charging or battery recovers
     else
         low_notified=false
