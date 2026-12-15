@@ -19,7 +19,6 @@ Item {
 
         Network {}
         Volume {}
-        Brightness {}
         Notifications {}
         Battery {}
     }
