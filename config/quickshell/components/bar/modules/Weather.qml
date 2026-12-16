@@ -1,3 +1,4 @@
+
 import QtQuick
 import "../../../colors/currentTheme.js" as Theme
 
@@ -5,7 +6,7 @@ Item {
     id: root
 
     // configuration
-    property string city: "Curitiba"
+    property string city: "Unknow"
     property int refreshInterval: 1800000
     property int maxCityWidth: 90
 
@@ -15,12 +16,48 @@ Item {
     property real latitude: 999
     property real longitude: 999
 
+    // request control
+    property bool requestPending: false
+    property int cityRequestId: 0
+
     implicitWidth: contentRow.implicitWidth + 4
     implicitHeight: 30
 
+    // retry after connection or API errors
+    function scheduleRetry() {
+        retryTimer.restart()
+    }
+
     // geocoding
     function resolveCity() {
+        if (root.requestPending)
+            return
+
+        if (!root.city || root.city.trim().length === 0) {
+            console.log("Weather: city name is empty")
+            scheduleRetry()
+            return
+        }
+
+        root.requestPending = true
+
+        const requestId = root.cityRequestId
         const xhr = new XMLHttpRequest()
+        let finished = false
+
+        function fail(reason) {
+            if (finished)
+                return
+
+            finished = true
+
+            if (requestId !== root.cityRequestId)
+                return
+
+            root.requestPending = false
+            console.log("Weather geocoding error:", reason)
+            root.scheduleRetry()
+        }
 
         xhr.open(
             "GET",
@@ -29,72 +66,149 @@ Item {
             + "&count=1&language=pt&format=json"
         )
 
+        xhr.timeout = 10000
+
         xhr.onreadystatechange = function() {
-            if (xhr.readyState !== XMLHttpRequest.DONE)
+            if (xhr.readyState !== XMLHttpRequest.DONE || finished)
                 return
 
-            if (xhr.status !== 200)
+            if (requestId !== root.cityRequestId) {
+                finished = true
                 return
+            }
+
+            if (xhr.status !== 200) {
+                fail("HTTP " + xhr.status)
+                return
+            }
 
             try {
                 const data = JSON.parse(xhr.responseText)
 
-                if (!data.results || data.results.length === 0)
+                if (!data.results || data.results.length === 0) {
+                    fail("City not found")
                     return
+                }
+
+                finished = true
+                root.requestPending = false
 
                 root.latitude = data.results[0].latitude
                 root.longitude = data.results[0].longitude
 
-                fetchWeather()
+                root.fetchWeather()
+
             } catch (error) {
-                console.log("Weather geocoding error:", error)
+                fail(error)
             }
         }
 
-        xhr.send()
+        xhr.ontimeout = function() {
+            fail("Request timeout")
+        }
+
+        xhr.onerror = function() {
+            fail("Network error")
+        }
+
+        try {
+            xhr.send()
+        } catch (error) {
+            fail(error)
+        }
     }
 
     // weather request
     function fetchWeather() {
-        if (latitude === 999 || longitude === 999)
+        if (root.requestPending)
             return
 
+        if (root.latitude === 999 || root.longitude === 999)
+            return
+
+        root.requestPending = true
+
+        const requestId = root.cityRequestId
         const xhr = new XMLHttpRequest()
+        let finished = false
+
+        function fail(reason) {
+            if (finished)
+                return
+
+            finished = true
+
+            if (requestId !== root.cityRequestId)
+                return
+
+            root.requestPending = false
+            console.log("Weather request error:", reason)
+            root.scheduleRetry()
+        }
 
         xhr.open(
             "GET",
             "https://api.open-meteo.com/v1/forecast"
-            + "?latitude=" + latitude
-            + "&longitude=" + longitude
+            + "?latitude=" + root.latitude
+            + "&longitude=" + root.longitude
             + "&current=temperature_2m,weather_code"
             + "&timezone=auto"
         )
 
+        xhr.timeout = 10000
+
         xhr.onreadystatechange = function() {
-            if (xhr.readyState !== XMLHttpRequest.DONE)
+            if (xhr.readyState !== XMLHttpRequest.DONE || finished)
                 return
 
-            if (xhr.status !== 200)
+            if (requestId !== root.cityRequestId) {
+                finished = true
                 return
+            }
+
+            if (xhr.status !== 200) {
+                fail("HTTP " + xhr.status)
+                return
+            }
 
             try {
                 const data = JSON.parse(xhr.responseText)
                 const current = data.current
 
+                if (!current || current.temperature_2m === undefined) {
+                    fail("Invalid weather response")
+                    return
+                }
+
+                finished = true
+                root.requestPending = false
+
                 root.temperature = Math.round(
                     current.temperature_2m
                 ).toString()
 
-                root.weatherIcon = getWeatherIcon(
+                root.weatherIcon = root.getWeatherIcon(
                     current.weather_code
                 )
 
             } catch (error) {
-                console.log("Weather request error:", error)
+                fail(error)
             }
         }
 
-        xhr.send()
+        xhr.ontimeout = function() {
+            fail("Request timeout")
+        }
+
+        xhr.onerror = function() {
+            fail("Network error")
+        }
+
+        try {
+            xhr.send()
+        } catch (error) {
+            fail(error)
+        }
     }
 
     // weather condition icons
@@ -129,13 +243,35 @@ Item {
         return ""
     }
 
+    // retry timer
+    Timer {
+        id: retryTimer
+
+        interval: 30000
+        repeat: false
+
+        onTriggered: {
+            if (root.requestPending)
+                return
+
+            if (root.latitude === 999 || root.longitude === 999)
+                root.resolveCity()
+            else
+                root.fetchWeather()
+        }
+    }
+
     // automatic refresh
     Timer {
         interval: root.refreshInterval
         running: true
         repeat: true
+
         onTriggered: {
-            if (root.latitude === 999)
+            if (root.requestPending)
+                return
+
+            if (root.latitude === 999 || root.longitude === 999)
                 root.resolveCity()
             else
                 root.fetchWeather()
@@ -144,9 +280,16 @@ Item {
 
     // reload when city changes
     onCityChanged: {
+        cityRequestId++
+        requestPending = false
+
+        retryTimer.stop()
+
         latitude = 999
         longitude = 999
         temperature = "--"
+        weatherIcon = ""
+
         resolveCity()
     }
 
