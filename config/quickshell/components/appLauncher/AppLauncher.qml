@@ -236,17 +236,17 @@ PanelWindow {
             close()
             event.accepted = true
             break
+          }
         }
-    }
 
-    // background overlay
-    Rectangle {
-        id: backdrop
+        // background overlay
+        Rectangle {
+          id: backdrop
 
-        anchors.fill: parent
-        color: "transparent"
+          anchors.fill: parent
+          color: "transparent" 
 
-        MouseArea {
+          MouseArea {
             anchors.fill: parent
             onClicked: root.close()
         }
@@ -270,6 +270,8 @@ PanelWindow {
 
             radius: root.cardRadius
             color: Theme.colors.color0
+            //border.width: 2
+            //border.color: Theme.colors.color13
 
             clip: true
 

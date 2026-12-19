@@ -60,4 +60,6 @@ Row {
         font.pixelSize: 11
         font.weight: Font.Medium
     }
+
+    // mouse area para ativar o profile selector
 }
