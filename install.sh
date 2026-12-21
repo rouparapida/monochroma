@@ -88,7 +88,7 @@ sudo pacman -S --needed --noconfirm \
 echo "Installing applications and gaming"
 sudo pacman -S --needed --noconfirm \
     firefox \
-    celluloid \
+    mpv \
     nautilus \
     file-roller \
     gamemode \
