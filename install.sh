@@ -122,7 +122,7 @@ else
         echo "ERROR: Failed to copy the dotfiles."
 fi
 
-echo "Enabling services"
+echo "Final touches"
 sudo systemctl enable NetworkManager
 sudo systemctl start NetworkManager
 
@@ -132,5 +132,7 @@ sudo systemctl start ufw
 sudo systemctl enable sddm
 
 systemctl --user daemon-reexec
+
+awww img ~/Pictures/Wallpapers/SimpleRiver.jpg
 
 echo "Dependencies are installed. Please follow the post-installation steps to complete the setup"
