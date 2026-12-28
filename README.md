@@ -47,6 +47,9 @@ After the installation finishes, a few manual steps are required for everything 
 
 - **Set GTK, font family and icon themes:** Apply your preferred look using a GTK settings application.
 
+- **Set your location in the Weather module:** The default location is set to `Unknown`. Configure your city to display accurate local weather information.
+  Edit the following file: `~/.config/quickshell/components/bar/modules/Weather.qml`
+
 ## Keybindings
 
 > Main modifier: `SUPER` (Windows key)

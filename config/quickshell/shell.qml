@@ -4,6 +4,7 @@
 import QtQuick
 import Quickshell
 import qs.components.bar
+import qs.components.border
 import qs.components.notifications
 import qs.components.logoutMenu
 import qs.components.appLauncher
@@ -12,6 +13,12 @@ ShellRoot {
     Bar {}
     Notifications {}
     AppLauncher {}
+
+    ScreenBorders {
+        left: true
+        right: true
+        bottom: true
+    }
 
     Logout {
         id: logout
